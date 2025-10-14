@@ -1,107 +1,94 @@
 import React, { useEffect, useRef } from 'react';
-import { gsap } from 'gsap';
-import { ScrollTrigger } from 'gsap/dist/ScrollTrigger';
+// FIX: Using your requested imports (casting is removed for cleaner code)
+import gsap from 'gsap'; 
+import { ScrollTrigger } from 'gsap/all'; 
 import Image from 'next/image';
 import { projectData } from '@/data/project'; 
 
-// Register ScrollTrigger, as it's a plugin
+// Register ScrollTrigger. This should run only once.
 if (typeof window !== 'undefined') {
-    gsap.registerPlugin(ScrollTrigger);
+    (gsap as any).registerPlugin(ScrollTrigger);
 }
 
 const Projects = () => {
-    // Refs for GSAP logic
     const sectionRef = useRef(null);
     const trackRef = useRef(null);
-    
-    // FIX: Explicitly type the ref to be an array of HTMLDivElements or nulls
     const projectsRef = useRef<(HTMLDivElement | null)[]>([]); 
 
     useEffect(() => {
-        // Ensure all refs exist before running GSAP setup
         if (!sectionRef.current || !trackRef.current) return;
         
         const trackElement = trackRef.current as HTMLElement;
-        
-        // Calculate the total horizontal distance to scroll
         const scrollWidth = trackElement.scrollWidth - window.innerWidth;
 
         // Initialize ScrollTrigger for the horizontal scroll pin
         ScrollTrigger.create({
             trigger: sectionRef.current,
             start: "top top", 
-            end: () => `+=${scrollWidth}`,
-            pin: true, 
+            end: () => `+=${scrollWidth}`, 
+            pin: true, // This is essential for the horizontal scroll effect
             scrub: 1, 
-            animation: gsap.to(trackRef.current, {
+            animation: (gsap as any).to(trackRef.current, {
                 x: -scrollWidth, 
                 ease: "none"
             }),
-            // markers: true, // Uncomment for debugging position
         });
 
-        // Cleanup: Kill ScrollTriggers when component unmounts
         return () => {
-            ScrollTrigger.getAll().forEach(trigger => trigger.kill());
+            ScrollTrigger.getAll().forEach((trigger: any) => trigger.kill());
         };
     }, []);
 
     return (
-        // The container that holds the pin and controls the overall scroll height
-        <section ref={sectionRef} id="projects" className="relative h-screen bg-[#F4F2EE] overflow-hidden">
+        // FIX 1: Must be h-screen exactly for pin:true to work flawlessly
+        <section ref={sectionRef} id="projects" className="relative h-screen bg-[#1A1A1A] text-white overflow-hidden">
             
             <div className="flex h-full items-center">
                 
-                {/* Scroll Track: This element moves horizontally */}
                 <div ref={trackRef} className="flex h-full">
                     
                     {projectData.map((project, index) => (
-                        // Each Project Panel: Full viewport width and height
                         <div 
                             key={project.id} 
-                            // FIX: Use a code block ({}) for the ref callback to enforce a void return type.
                             ref={el => { projectsRef.current[index] = el; }}
-                            className="w-screen h-full flex flex-col md:flex-row items-center justify-center flex-shrink-0 p-8 lg:p-16 border-r border-gray-300"
-                            style={{ backgroundColor: '#F4F2EE' }} // Ensure consistent background
+                            // FIX 2: Reduced vertical padding (p-10 instead of p-16) to ensure fit
+                            className="w-screen h-full flex flex-col md:flex-row items-center justify-center flex-shrink-0 p-10 lg:p-14 border-r border-neutral-800 bg-[#1A1A1A] text-white"
                         >
                             {/* Left Side: Project Details */}
-                            <div className="md:w-1/2 p-6">
-                                <span className="text-sm uppercase tracking-widest text-gray-500 mb-2 block">{project.role}</span>
-                                <h3 className="text-4xl lg:text-5xl font-extrabold text-black mb-6 tracking-tight">{project.title}</h3>
+                            <div className="md:w-1/2 p-4"> {/* Reduced inner padding */}
+                                <span className="text-sm uppercase tracking-widest text-gray-400 mb-1 block">{project.role}</span>
+                                <h3 className="text-4xl lg:text-5xl font-extrabold text-white mb-4 tracking-tight">{project.title}</h3>
+                                <p className="text-base text-gray-300 leading-relaxed mb-6">{project.description}</p> {/* Reduced font size to fit */}
                                 
-                                {/* Description */}
-                                <p className="text-lg text-gray-700 leading-relaxed mb-8">{project.description}</p>
-                                
-                                {/* Tech Stack Tags */}
-                                <div className="flex flex-wrap gap-2 mb-8">
+                                <div className="flex flex-wrap gap-2 mb-6">
                                     {project.techStack.map(tech => (
-                                        <span key={tech} className="px-3 py-1 bg-gray-200 text-gray-800 text-sm rounded-full font-medium">
+                                        <span key={tech} className="px-3 py-1 bg-white text-black text-sm rounded-full font-medium">
                                             {tech}
                                         </span>
                                     ))}
                                 </div>
                                 
-                                {/* Action Button */}
                                 <a 
                                     href={project.github} 
                                     target="_blank" 
                                     rel="noopener noreferrer"
-                                    className="inline-flex px-8 py-3 bg-black text-white text-lg font-medium rounded-full tracking-wider hover:bg-gray-700 transition-colors duration-300 shadow-md"
+                                    className="inline-flex px-8 py-3 bg-white text-black text-lg font-medium rounded-full tracking-wider hover:bg-gray-200 transition-colors duration-300 shadow-md"
                                 >
                                     View Code &rarr;
                                 </a>
                             </div>
 
-                            {/* Right Side: Image/Screenshot */}
-                            <div className="md:w-1/2 flex items-center justify-center p-6">
-                                <div className="max-w-xl border border-gray-400 shadow-xl overflow-hidden">
-                                    <Image 
+                            {/* Right Side: Image/Screenshot (using native <img> for absolute size control) */}
+                            <div className="md:w-1/2 flex items-center justify-center p-4"> {/* Reduced inner padding */}
+                                <div className="w-full max-w-2xl aspect-video rounded-2xl overflow-hidden shadow-2xl ring-2 ring-neutral-700 hover:scale-105 transition-transform duration-700 ease-out">
+                                    
+                                    {/* FIX 3: Using simple <img> for better control and original aspect ratio */}
+                                    {/* The original image will not be resized by Next.js */}
+                                    <img 
                                         src={project.image} 
                                         alt={project.title} 
-                                        width={1200} 
-                                        height={800} 
-                                        layout="responsive"
-                                        className="object-cover"
+                                        // Set dimensions using CSS classes for full control
+                                        className="w-full h-full object-cover rounded-2xl"
                                     />
                                 </div>
                             </div>

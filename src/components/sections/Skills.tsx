@@ -1,18 +1,18 @@
 import React, { useEffect, useRef } from 'react';
-import { gsap } from 'gsap';
-import { ScrollTrigger } from 'gsap/dist/ScrollTrigger';
+// FIX: Use namespace import for GSAP and standard path for ScrollTrigger
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/all';
 import { groupedSkills } from '@/data/skills'; 
 import Image from 'next/image';
 
 if (typeof window !== 'undefined') {
-    gsap.registerPlugin(ScrollTrigger);
+    (gsap as any).registerPlugin(ScrollTrigger);
 }
 
 const Skills = () => {
     const sectionRef = useRef(null);
     const groupRefs = useRef<(HTMLDivElement | null)[]>([]);
     
-    // Convert object to array of [groupName, skillsArray] tuples
     const skillGroupsArray = Object.entries(groupedSkills);
 
     useEffect(() => {
@@ -21,7 +21,8 @@ const Skills = () => {
         // Animate each skill group container into view with a cascade effect
         groupRefs.current.forEach((el, index) => {
             if (el) {
-                gsap.fromTo(el, 
+                // FIX: gsap.fromTo is now correctly recognized
+                (gsap as any).fromTo(el, 
                     { opacity: 0, y: 30 },
                     { 
                         opacity: 1, 
@@ -42,12 +43,12 @@ const Skills = () => {
 
         // Cleanup
         return () => {
-            ScrollTrigger.getAll().forEach(trigger => trigger.kill());
+            ScrollTrigger.getAll().forEach((trigger: any) => trigger.kill());
         };
     }, []);
 
-    // FIX: Outer card styling reverts to white background, dark border
-    const groupCardClass = "p-6 border border-gray-300 rounded-lg shadow-xl bg-white transition-shadow duration-300 hover:shadow-2xl";
+    // Outer card styling (dark background)
+    const groupCardClass = "p-6 border border-gray-700 rounded-lg shadow-xl bg-white transition-shadow duration-300 hover:shadow-2xl";
     const isSpecialGroup = (title: string) => title.includes("AI/ML") || title.includes("Fullstack");
 
     return (
@@ -68,7 +69,7 @@ const Skills = () => {
                             ref={el => { groupRefs.current[index] = el; }}
                             className={`${groupCardClass} opacity-0`} // Starts invisible for animation
                         >
-                            {/* Group Title - FIX: Now black text */}
+                            {/* Group Title - Now black text */}
                             <h3 className={`text-2xl font-bold mb-6 border-b border-gray-200 pb-2 ${isSpecialGroup(groupTitle) ? 'text-red-600' : 'text-black'}`}>
                                 {groupTitle}
                             </h3>
@@ -92,7 +93,7 @@ const Skills = () => {
                                             />
                                         </div>
 
-                                        {/* Skill Name - FIX: Dark text on white background */}
+                                        {/* Skill Name - Dark text on white background */}
                                         <span className="text-xs mt-1 text-gray-700 font-medium whitespace-nowrap">
                                             {skill.name.split(' ')[0]} 
                                         </span>

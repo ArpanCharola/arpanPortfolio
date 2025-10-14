@@ -1,4 +1,5 @@
 import Head from 'next/head';
+import Nav from '@/components/layout/Nav';
 import Hero from '@/components/sections/Hero'
 import About from '@/components/sections/About';
 import Skills from '@/components/sections/Skills';
@@ -14,8 +15,7 @@ const HomePage = () => {
       </Head>
       
       <main className="min-h-screen bg-[#F4F2EE] text-[#1A1A1A] font-sans">
-        {/* Navigation/Header goes here later */}
-        
+        <Nav />
         <Hero />
         <About />
         <Skills />

@@ -35,7 +35,7 @@ const Projects = () => {
         });
 
         return () => {
-            ScrollTrigger.getAll().forEach((trigger: ScrollTrigger) => trigger.kill());
+            ScrollTrigger.getAll().forEach(trigger => trigger.kill());
         };
     }, []);
 

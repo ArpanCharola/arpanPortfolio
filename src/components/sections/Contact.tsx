@@ -36,7 +36,7 @@ const Contact = () => {
             }, PUBLIC_KEY);
             setStatus('success');
             setName(''); setEmail(''); setMessage('');
-        } catch (err) {
+        } catch {
             setStatus('error');
         }
     };
@@ -48,7 +48,7 @@ const Contact = () => {
                 
                 {/* Section Title */}
                 <h2 className="text-4xl sm:text-5xl font-extrabold text-black mb-16 text-center tracking-tight">
-                    Let's Build Something Great.
+                    Let&apos;s Build Something Great.
                 </h2>
 
                 <div className="flex flex-col lg:flex-row gap-16">

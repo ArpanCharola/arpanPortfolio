@@ -6,7 +6,7 @@ import { groupedSkills } from '@/data/skills';
 import Image from 'next/image';
 
 if (typeof window !== 'undefined') {
-    (gsap as any).registerPlugin(ScrollTrigger);
+    gsap.registerPlugin(ScrollTrigger as object);
 }
 
 const Skills = () => {
@@ -21,18 +21,17 @@ const Skills = () => {
         // Animate each skill group container into view with a cascade effect
         groupRefs.current.forEach((el, index) => {
             if (el) {
-                // FIX: gsap.fromTo is now correctly recognized
-                (gsap as any).fromTo(el, 
+                gsap.fromTo(el,
                     { opacity: 0, y: 30 },
-                    { 
-                        opacity: 1, 
-                        y: 0, 
-                        duration: 0.7, 
+                    {
+                        opacity: 1,
+                        y: 0,
+                        duration: 0.7,
                         delay: index * 0.1,
                         ease: "power2.out",
                         scrollTrigger: {
                             trigger: el,
-                            start: "top 85%", 
+                            start: "top 85%",
                             toggleActions: "play none none none",
                             once: true,
                         }
@@ -43,7 +42,7 @@ const Skills = () => {
 
         // Cleanup
         return () => {
-            ScrollTrigger.getAll().forEach((trigger: any) => trigger.kill());
+            ScrollTrigger.getAll().forEach(trigger => trigger.kill());
         };
     }, []);
 

@@ -6,7 +6,7 @@ import { groupedSkills } from '@/data/skills';
 import Image from 'next/image';
 
 if (typeof window !== 'undefined') {
-    gsap.registerPlugin(ScrollTrigger as object);
+    gsap.registerPlugin(ScrollTrigger);
 }
 
 const Skills = () => {

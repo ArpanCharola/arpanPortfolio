@@ -1,83 +1,25 @@
-# 🌐 Arpan Charola | Developer Portfolio
+🌐 Arpan Charola | Full-Stack & AI/ML Portfolio
+This repository hosts the source code for my professional developer portfolio. It is designed to showcase my expertise in modern Full-Stack development (Next.js, React) and AI/ML integration through high-performance, interactive design.
 
-This is the source code for my professional developer portfolio, designed to showcase my skills across **Full-Stack Development, AI/ML Engineering, and Core Programming**.
+✨ Project Highlights
+The portfolio is engineered to replicate the high-contrast, minimalist, and asymmetrical aesthetic of top design agencies (inspired by zunedaalim.com).
 
-The design goal was to replicate the clean, high-contrast, asymmetric aesthetic of modern design portfolios like zunedaalim.com.
+Custom Aesthetic: High-contrast light theme (#F4F2EE background, Black text), ensuring visual polish and clarity.
 
-## ✨ Features
+Complex Animations: Achieves cinematic, scroll-based interactivity using GSAP (GreenSock), notably featuring:
 
-  * **High-Design Aesthetic:** Clean, high-contrast light theme with bold, custom typography and a focus on white space.
-  * **Interactive GSAP Animations:** Features complex scroll-based and timeline animations:
-      * **Horizontal Project Scroll:** The Projects section pins the screen and scrolls horizontally using **GSAP ScrollTrigger**.
-      * **Skills Cascade:** Skill cards animate into view sequentially on scroll.
-  * **Fullstack Showcase:** Project details focus on technical implementation and impact.
-  * **Serverless Contact Form:** Fully functional contact form integrated with **EmailJS** to send submissions directly to my Gmail.
-  * **Responsive:** Built with Tailwind CSS for seamless viewing on mobile and desktop.
+Horizontal Project Scroll: The Projects section pins the viewport and scrolls project details horizontally using ScrollTrigger.
 
-## 💻 Tech Stack
+Skills Cascade: Individual skill cards animate into view with a smooth, staggered cascade effect.
 
-| Category | Technology | Purpose |
-| :--- | :--- | :--- |
-| **Framework** | **Next.js** (Pages Router) | Optimized routing, server-side rendering (SSR) capabilities, and performance. |
-| **Styling** | **Tailwind CSS** | Utility-first CSS framework for rapid, responsive styling. |
-| **Animation** | **GSAP** (GreenSock) & **ScrollTrigger** | Complex, high-performance UI motion and scroll manipulation. |
-| **Language** | **TypeScript** | Enhances code quality and predictability. |
-| **Serverless** | **EmailJS** | Secure, serverless email delivery for the contact form. |
+Robust Functionality: Includes a fully operational contact form implemented via EmailJS for secure, serverless email delivery directly to my inbox.
 
-## 🚀 Getting Started (Local Development)
+Technical Breadth: Uses a dense, icon-rich grid to visualize proficiency in over 30 individual technologies across programming, cloud, and machine learning.
 
-### Prerequisites
-
-You must have **Node.js** and **npm** installed.
-
-### Installation
-
-1.  **Clone the Repository:**
-
-    ```bash
-    git clone https://github.com/ArpanCharola/arpanPortfolio.git
-    cd arpanPortfolio
-    ```
-
-2.  **Install Dependencies:**
-
-    ```bash
-    npm install
-    ```
-
-3.  **Setup Environment Variables:**
-    Create a file named **`.env.local`** in the project root and add your secure keys for the contact form:
-
-    ```
-    # .env.local
-
-    NEXT_PUBLIC_EMAILJS_SERVICE_ID=service_tq6pgfb
-    NEXT_PUBLIC_EMAILJS_TEMPLATE_ID=template_z0jtohf
-    NEXT_PUBLIC_EMAILJS_PUBLIC_KEY=rjEULqobhY-ckWbf1
-    ```
-
-4.  **Run the Development Server:**
-
-    ```bash
-    npm run dev
-    ```
-
-    The application will be accessible at `http://localhost:3000`.
-
-## 📂 Project Structure Highlights
-
-The code is organized to cleanly separate logic, UI, and static assets:
-
-```
-src/
-├── components/
-│   ├── layout/       // Nav.tsx (Header)
-│   └── sections/     // Hero.tsx, Projects.tsx, Skills.tsx, Contact.tsx
-├── data/             // skills.ts (Contains all project and icon data)
-└── pages/            // index.tsx (Main application layout)
-public/
-├── images/           // Profile photo, conceptual images
-├── images/icons/     // All 30+ individual skill SVGs
-└── resume/           // ArpanCharolaSDE.pdf (Download link)
-```
-2.  **Add Environment Variables:** During the deployment setup, make sure to add the three `NEXT_PUBLIC_` environment variables exactly as they are listed in your `.env.local` file. This is crucial for the contact form to function in production.
+💻 Tech Stack & Key Technologies
+Category	Technology	Purpose
+Framework	Next.js (Pages Router)	Optimized routing, server-side rendering (SSR), and performance foundation.
+Animation	GSAP & ScrollTrigger	High-performance UI motion and scroll manipulation logic.
+Styling	Tailwind CSS	Utility-first CSS for rapid, precise, and responsive styling.
+Backend/Data	EmailJS	Secure, serverless email delivery for the contact form.
+Language	TypeScript	Enhances code quality, type safety, and maintainability.

@@ -66,8 +66,6 @@ const About = () => {
           </div>
         </div>
       </div>
-        {/* Decorative Accent Line */}
-      <div className="absolute bottom-0 left-0 w-full h-[3px] bg-gradient-to-r from-[#e50914] to-transparent"></div>
     </section>
   );
 };

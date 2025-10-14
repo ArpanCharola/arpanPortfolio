@@ -1,9 +1,3 @@
-That's the perfect final touch\! A great **README.md** acts as documentation for recruiters and helps you remember how to manage your own project.
-
-Here is a comprehensive `README.md` file tailored for your high-design portfolio.
-
------
-
 # 🌐 Arpan Charola | Developer Portfolio
 
 This is the source code for my professional developer portfolio, designed to showcase my skills across **Full-Stack Development, AI/ML Engineering, and Core Programming**.
@@ -86,10 +80,4 @@ public/
 ├── images/icons/     // All 30+ individual skill SVGs
 └── resume/           // ArpanCharolaSDE.pdf (Download link)
 ```
-
-## ⚙️ Deployment
-
-This portfolio is optimized for deployment on Vercel or Netlify.
-
-1.  **Connect Git:** Link your repository (`ArpanCharola/arpanPortfolio`) to your chosen platform.
 2.  **Add Environment Variables:** During the deployment setup, make sure to add the three `NEXT_PUBLIC_` environment variables exactly as they are listed in your `.env.local` file. This is crucial for the contact form to function in production.

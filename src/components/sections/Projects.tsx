@@ -7,7 +7,7 @@ import { projectData } from '@/data/project';
 
 // Register ScrollTrigger. This should run only once.
 if (typeof window !== 'undefined') {
-    (gsap as any).registerPlugin(ScrollTrigger);
+    gsap.registerPlugin(ScrollTrigger);
 }
 
 const Projects = () => {
@@ -28,14 +28,14 @@ const Projects = () => {
             end: () => `+=${scrollWidth}`, 
             pin: true, // This is essential for the horizontal scroll effect
             scrub: 1, 
-            animation: (gsap as any).to(trackRef.current, {
+            animation: gsap.to(trackRef.current, {
                 x: -scrollWidth, 
                 ease: "none"
             }),
         });
 
         return () => {
-            ScrollTrigger.getAll().forEach((trigger: any) => trigger.kill());
+            ScrollTrigger.getAll().forEach((trigger: ScrollTrigger) => trigger.kill());
         };
     }, []);
 
@@ -82,13 +82,14 @@ const Projects = () => {
                             <div className="md:w-1/2 flex items-center justify-center p-4"> {/* Reduced inner padding */}
                                 <div className="w-full max-w-2xl aspect-video rounded-2xl overflow-hidden shadow-2xl ring-2 ring-neutral-700 hover:scale-105 transition-transform duration-700 ease-out">
                                     
-                                    {/* FIX 3: Using simple <img> for better control and original aspect ratio */}
-                                    {/* The original image will not be resized by Next.js */}
-                                    <img 
+                                    <Image 
                                         src={project.image} 
                                         alt={project.title} 
-                                        // Set dimensions using CSS classes for full control
+                                        width={1200} 
+                                        height={700} 
                                         className="w-full h-full object-cover rounded-2xl"
+                                        style={{ objectFit: 'cover' }}
+                                        priority={index === 0}
                                     />
                                 </div>
                             </div>

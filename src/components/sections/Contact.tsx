@@ -104,7 +104,7 @@ const Contact = () => {
                         
                         {/* Download Resume Button */}
                         <div className="border border-gray-400 p-6 rounded-lg bg-white shadow-lg">
-                            <h3 className="text-2xl font-bold mb-4">Need My CV?</h3>
+                            <h3 className="text-2xl font-bold mb-4">Need My CV&apos;?</h3>
                             <p className="text-gray-700 mb-6">
                                 Download my professional résumé for a detailed overview of my experience, projects, and skills.
                             </p>

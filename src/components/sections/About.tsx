@@ -20,21 +20,21 @@ const About = () => {
           {/* Left Side: Narrative Bio */}
           <div className="lg:w-2/3 mb-16 lg:mb-0">
             <h3 className="text-3xl font-bold mb-6 text-gray-800">
-              Arpan Charola's Journey
+              Arpan Charola&apos;s Journey
             </h3>
             <p className="text-xl text-gray-700 leading-relaxed border-l-4 border-black pl-6 italic">
-              "I am a dedicated{" "}
-              <span className="font-bold not-italic">Final-Year IT student</span>{" "}
+              &quot;I am a dedicated{' '}
+              <span className="font-bold not-italic">Final-Year IT student</span>{' '}
               at Marwadi University, driven by a passion for creating impactful
-              software. My focus is on{" "}
+              software. My focus is on{' '}
               <span className="text-red-600 font-bold not-italic">
                 Full-Stack Development
-              </span>{" "}
-              and integrating{" "}
-              <span className="text-red-600 font-bold not-italic">AI/ML</span>{" "}
+              </span>{' '}
+              and integrating{' '}
+              <span className="text-red-600 font-bold not-italic">AI/ML</span>{' '}
               concepts to solve real-world problems. I am committed to
               continuously learning and sharply honing my skills to deliver
-              genuine technical value."
+              genuine technical value.&quot;
             </p>
           </div>
 

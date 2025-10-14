@@ -1,40 +1,95 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/pages/api-reference/create-next-app).
+That's the perfect final touch\! A great **README.md** acts as documentation for recruiters and helps you remember how to manage your own project.
 
-## Getting Started
+Here is a comprehensive `README.md` file tailored for your high-design portfolio.
 
-First, run the development server:
+-----
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+# 🌐 Arpan Charola | Developer Portfolio
+
+This is the source code for my professional developer portfolio, designed to showcase my skills across **Full-Stack Development, AI/ML Engineering, and Core Programming**.
+
+The design goal was to replicate the clean, high-contrast, asymmetric aesthetic of modern design portfolios like zunedaalim.com.
+
+## ✨ Features
+
+  * **High-Design Aesthetic:** Clean, high-contrast light theme with bold, custom typography and a focus on white space.
+  * **Interactive GSAP Animations:** Features complex scroll-based and timeline animations:
+      * **Horizontal Project Scroll:** The Projects section pins the screen and scrolls horizontally using **GSAP ScrollTrigger**.
+      * **Skills Cascade:** Skill cards animate into view sequentially on scroll.
+  * **Fullstack Showcase:** Project details focus on technical implementation and impact.
+  * **Serverless Contact Form:** Fully functional contact form integrated with **EmailJS** to send submissions directly to my Gmail.
+  * **Responsive:** Built with Tailwind CSS for seamless viewing on mobile and desktop.
+
+## 💻 Tech Stack
+
+| Category | Technology | Purpose |
+| :--- | :--- | :--- |
+| **Framework** | **Next.js** (Pages Router) | Optimized routing, server-side rendering (SSR) capabilities, and performance. |
+| **Styling** | **Tailwind CSS** | Utility-first CSS framework for rapid, responsive styling. |
+| **Animation** | **GSAP** (GreenSock) & **ScrollTrigger** | Complex, high-performance UI motion and scroll manipulation. |
+| **Language** | **TypeScript** | Enhances code quality and predictability. |
+| **Serverless** | **EmailJS** | Secure, serverless email delivery for the contact form. |
+
+## 🚀 Getting Started (Local Development)
+
+### Prerequisites
+
+You must have **Node.js** and **npm** installed.
+
+### Installation
+
+1.  **Clone the Repository:**
+
+    ```bash
+    git clone https://github.com/ArpanCharola/arpanPortfolio.git
+    cd arpanPortfolio
+    ```
+
+2.  **Install Dependencies:**
+
+    ```bash
+    npm install
+    ```
+
+3.  **Setup Environment Variables:**
+    Create a file named **`.env.local`** in the project root and add your secure keys for the contact form:
+
+    ```
+    # .env.local
+
+    NEXT_PUBLIC_EMAILJS_SERVICE_ID=service_tq6pgfb
+    NEXT_PUBLIC_EMAILJS_TEMPLATE_ID=template_z0jtohf
+    NEXT_PUBLIC_EMAILJS_PUBLIC_KEY=rjEULqobhY-ckWbf1
+    ```
+
+4.  **Run the Development Server:**
+
+    ```bash
+    npm run dev
+    ```
+
+    The application will be accessible at `http://localhost:3000`.
+
+## 📂 Project Structure Highlights
+
+The code is organized to cleanly separate logic, UI, and static assets:
+
+```
+src/
+├── components/
+│   ├── layout/       // Nav.tsx (Header)
+│   └── sections/     // Hero.tsx, Projects.tsx, Skills.tsx, Contact.tsx
+├── data/             // skills.ts (Contains all project and icon data)
+└── pages/            // index.tsx (Main application layout)
+public/
+├── images/           // Profile photo, conceptual images
+├── images/icons/     // All 30+ individual skill SVGs
+└── resume/           // ArpanCharolaSDE.pdf (Download link)
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## ⚙️ Deployment
 
-You can start editing the page by modifying `pages/index.tsx`. The page auto-updates as you edit the file.
+This portfolio is optimized for deployment on Vercel or Netlify.
 
-[API routes](https://nextjs.org/docs/pages/building-your-application/routing/api-routes) can be accessed on [http://localhost:3000/api/hello](http://localhost:3000/api/hello). This endpoint can be edited in `pages/api/hello.ts`.
-
-The `pages/api` directory is mapped to `/api/*`. Files in this directory are treated as [API routes](https://nextjs.org/docs/pages/building-your-application/routing/api-routes) instead of React pages.
-
-This project uses [`next/font`](https://nextjs.org/docs/pages/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn-pages-router) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/pages/building-your-application/deploying) for more details.
+1.  **Connect Git:** Link your repository (`ArpanCharola/arpanPortfolio`) to your chosen platform.
+2.  **Add Environment Variables:** During the deployment setup, make sure to add the three `NEXT_PUBLIC_` environment variables exactly as they are listed in your `.env.local` file. This is crucial for the contact form to function in production.

@@ -26,6 +26,7 @@ export const projectData = [
         description: "A highly performant, server-rendered blog platform built on Next.js. Focuses on clean architecture, optimized routing, and SEO best practices to deliver fast, engaging technical content.", // NEW DESCRIPTION
         techStack: ["Next.js", "React.js", "Tailwind CSS", "PostgreSQL"], // NEW TECH STACK
         image: "/images/projects/blog.png", // Image path remains, assuming it's the blog screenshot
-        github: "https://github.com/ArpanCharola/EmbraceThoughts"
+        github: "https://github.com/ArpanCharola/Embrace_Thoughts"
+
     }
 ];

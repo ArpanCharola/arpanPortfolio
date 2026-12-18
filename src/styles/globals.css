@@ -1,26 +1,70 @@
 @import "tailwindcss";
 
+/* Design tokens. Light = "Soft pop" (default). Dark = "Midnight indigo". */
 :root {
   --background: #ffffff;
-  --foreground: #171717;
+  --foreground: #14161c;
+  --surface: #f6f4ef;
+  --muted: #5c606b;
+  --line: #e6e3db;
+  --accent: #0a5cff;
+  --accent-on: #ffffff;
+
+  --card-1: #0a5cff; --card-1-on: #ffffff;
+  --card-2: #a3f0b5; --card-2-on: #14161c;
+  --card-3: #ffe14d; --card-3-on: #14161c;
+  --card-4: #e5484d; --card-4-on: #ffffff;
+  --card-5: #ff9248; --card-5-on: #14161c;
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  --background: #0d0a1a;
+  --foreground: #f5f3ff;
+  --surface: #1a1430;
+  --muted: #ada6c7;
+  --line: #2c2548;
+  --accent: #7c5cff;
+  --accent-on: #ffffff;
+
+  --card-1: #7c5cff; --card-1-on: #ffffff;
+  --card-2: #3e6be8; --card-2-on: #ffffff;
+  --card-3: #2bc4d9; --card-3-on: #0d0a1a;
+  --card-4: #b9a6ff; --card-4-on: #0d0a1a;
+  --card-5: #7b88a8; --card-5-on: #0d0a1a;
+  color-scheme: dark;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-surface: var(--surface);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-on: var(--accent-on);
+  --color-card-1: var(--card-1);
+  --color-card-2: var(--card-2);
+  --color-card-3: var(--card-3);
+  --color-card-4: var(--card-4);
+  --color-card-5: var(--card-5);
+  --font-sans: var(--font-hanken), system-ui, sans-serif;
+  --font-display: var(--font-bricolage), system-ui, sans-serif;
+  --font-serif: var(--font-instrument), Georgia, serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
+html { scroll-behavior: smooth; }
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-hanken), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, h4 { font-family: var(--font-bricolage), system-ui, sans-serif; text-wrap: balance; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }

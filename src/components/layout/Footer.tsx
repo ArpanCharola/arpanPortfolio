@@ -1,48 +1,51 @@
-import React from 'react';
-import { Github, Linkedin, Mail } from 'lucide-react'; 
+import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
 
-const Footer = () => {
-    const currentYear = new Date().getFullYear();
-    
-    // Social Links (Using the same array as the Contact component for consistency)
-    const socialLinks = [
-        { icon: Github, href: 'https://github.com/ArpanCharola', title: 'GitHub' },
-        { icon: Linkedin, href: 'http://www.linkedin.com/in/tech-arpan-charola', title: 'LinkedIn' },
-        { icon: Mail, href: 'mailto:arpantech1130@gmail.com', title: 'Email' },
-    ];
+const nav = [
+  { label: "Home", href: "/" },
+  { label: "Projects", href: "/projects" },
+  { label: "Contact", href: "/contact" },
+];
+const socials = [
+  { label: "GitHub", href: "https://github.com/ArpanCharola" },
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/arpancharola/" },
+  { label: "Email", href: "mailto:arpantech1130@gmail.com" },
+];
 
-    return (
-        // Footer maintains the light background and uses padding for a clean separation
-        <footer className="bg-[#F4F2EE] border-t border-gray-300 py-10 px-6">
-            <div className="w-full max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center text-gray-700 text-sm">
-                
-                {/* Copyright and Design Note */}
-                <div className="text-center md:text-left mb-4 md:mb-0">
-                    <p>&copy; {currentYear} Arpan Charola. All rights reserved.</p>
-                    <p className="mt-1 text-xs text-gray-500">
-                        Design inspired by high-contrast minimalism. Coded with Next.js & GSAP.
-                    </p>
-                </div>
+export default function Footer() {
+  return (
+    <footer className="border-t border-line bg-surface">
+      <div className="mx-auto max-w-[1240px] px-5 pb-28 pt-16 md:px-10 md:pt-24">
+        <Link href="/contact" className="group flex items-end justify-between gap-6">
+          <span className="font-display text-5xl font-bold leading-[0.95] tracking-tight md:text-8xl">
+            Let&apos;s build <span className="font-serif font-normal italic text-accent">something.</span>
+          </span>
+          <span className="mb-2 flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-foreground text-background transition-transform group-hover:-translate-y-1 md:h-16 md:w-16">
+            <ArrowUpRight className="h-6 w-6 md:h-7 md:w-7" aria-hidden="true" />
+          </span>
+        </Link>
 
-                {/* Social and Quick Links */}
-                <div className="flex items-center space-x-6">
-                    {/* Social Icons */}
-                    {socialLinks.map((link) => (
-                        <a 
-                            key={link.title} 
-                            href={link.href} 
-                            target="_blank" 
-                            rel="noopener noreferrer" 
-                            aria-label={`Link to ${link.title}`}
-                            className="text-gray-700 hover:text-black transition-colors duration-200"
-                        >
-                            <link.icon className="w-5 h-5" />
-                        </a>
-                    ))}
-                </div>
-            </div>
-        </footer>
-    );
-};
-
-export default Footer;
+        <div className="mt-16 flex flex-col gap-10 border-t border-line pt-8 sm:flex-row sm:justify-between">
+          <nav aria-label="Footer">
+            <ul className="flex flex-wrap gap-x-6 gap-y-2">
+              {nav.map((l) => (
+                <li key={l.href}>
+                  <Link href={l.href} className="text-[15px] text-muted transition-colors hover:text-foreground">{l.label}</Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+          <ul className="flex flex-wrap gap-x-6 gap-y-2">
+            {socials.map((l) => (
+              <li key={l.label}>
+                <a href={l.href} target={l.href.startsWith("http") ? "_blank" : undefined} rel="noopener noreferrer"
+                  className="text-[15px] text-muted transition-colors hover:text-foreground">{l.label}</a>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <p className="mt-10 font-mono text-xs text-muted">© 2026 Arpan Charola</p>
+      </div>
+    </footer>
+  );
+}

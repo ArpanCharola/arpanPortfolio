@@ -11,9 +11,8 @@ export default function ContactPage() {
       </Head>
       <div className="pt-28 pb-24 md:pt-32">
         <div className="mx-auto max-w-[1240px] px-5 md:px-10">
-          <p className="font-mono text-xs uppercase tracking-widest text-muted">Contact</p>
           <h1 className="mt-4 max-w-4xl font-display text-6xl font-bold leading-[0.95] tracking-tight md:text-8xl">
-            Let&apos;s work <span className="font-serif font-normal italic text-accent">together</span>.
+            Let&apos;s work <span className="font-serif font-normal italic text-accent-text">together</span>.
           </h1>
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted">
             Have a project, role or idea in mind? Send a note and I will get back to you.

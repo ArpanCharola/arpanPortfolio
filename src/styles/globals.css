@@ -8,6 +8,7 @@
   --muted: #5c606b;
   --line: #e6e3db;
   --accent: #0a5cff;
+  --accent-text: #0a5cff;
   --accent-on: #ffffff;
 
   --card-1: #0a5cff; --card-1-on: #ffffff;
@@ -21,13 +22,14 @@
 :root[data-theme="dark"] {
   --background: #0d0a1a;
   --foreground: #f5f3ff;
-  --surface: #1a1430;
+  --surface: #17122b;
   --muted: #ada6c7;
   --line: #2c2548;
-  --accent: #7c5cff;
+  --accent: #6a4bf5;
+  --accent-text: #b4a6ff;
   --accent-on: #ffffff;
 
-  --card-1: #7c5cff; --card-1-on: #ffffff;
+  --card-1: #6a4bf5; --card-1-on: #ffffff;
   --card-2: #3e6be8; --card-2-on: #ffffff;
   --card-3: #2bc4d9; --card-3-on: #0d0a1a;
   --card-4: #b9a6ff; --card-4-on: #0d0a1a;
@@ -43,6 +45,7 @@
   --color-line: var(--line);
   --color-accent: var(--accent);
   --color-accent-on: var(--accent-on);
+  --color-accent-text: var(--accent-text);
   --color-card-1: var(--card-1);
   --color-card-2: var(--card-2);
   --color-card-3: var(--card-3);

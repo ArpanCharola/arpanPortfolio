@@ -37,7 +37,6 @@ export default function MobileNav({ open, pathname, onClose }: Props) {
                   aria-current={active ? "page" : undefined}
                   className="group flex items-baseline gap-4 rounded-2xl py-2"
                 >
-                  <span className="w-8 font-mono text-xs text-muted">0{i + 1}</span>
                   <span className="font-display text-[2.75rem] font-semibold leading-tight tracking-tight">
                     {link.label}
                   </span>

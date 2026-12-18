@@ -27,8 +27,7 @@ export default function ContactForm() {
       return;
     }
     if (!serviceId || !templateId || !publicKey) {
-      setError("The form is not configured yet. Please email me directly.");
-      setStatus("error");
+      window.location.href = `mailto:arpantech1130@gmail.com?subject=${encodeURIComponent(`Portfolio message from ${name}`)}&body=${encodeURIComponent(`${message}\n\n${name} (${email})`)}`;
       return;
     }
     setStatus("sending");

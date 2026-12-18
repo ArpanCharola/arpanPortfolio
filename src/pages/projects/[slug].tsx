@@ -64,7 +64,6 @@ export default function ProjectPage({ project, index, prev, next }: Props) {
           </div>
 
           <div className="mt-12 grid gap-10 md:grid-cols-[1fr_2fr] md:gap-16">
-            <p className="font-mono text-xs uppercase tracking-widest text-muted">Overview</p>
             <div>
               <p className="text-xl leading-relaxed md:text-2xl">{project.description}</p>
 

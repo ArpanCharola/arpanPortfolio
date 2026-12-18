@@ -10,9 +10,8 @@ export default function ProjectsPage() {
       </Head>
       <div className="pt-28 pb-24 md:pt-32">
         <div className="mx-auto max-w-[1240px] px-5 md:px-10">
-          <p className="font-mono text-xs uppercase tracking-widest text-muted">Work</p>
           <h1 className="mt-4 font-display text-6xl font-bold leading-[0.95] tracking-tight md:text-8xl lg:text-[9rem]">
-            Projects<span className="font-serif font-normal italic text-accent">.</span>
+            Projects<span className="font-serif font-normal italic text-accent-text">.</span>
           </h1>
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted">
             A few things I have built, from full-stack apps to deep learning experiments.

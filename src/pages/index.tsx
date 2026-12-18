@@ -1,17 +1,15 @@
 import Head from "next/head";
-import Hero from "@/components/home/Hero";
+import Story from "@/components/story/Story";
 
-export default function HomePage() {
+export default function Home() {
   return (
     <>
       <Head>
-        <title>Arpan Charola | Software Developer</title>
-        <meta
-          name="description"
-          content="Arpan Charola's portfolio: software, fullstack and frontend development, and AI-integrated projects."
-        />
+        <title>Arpan Charola — Software Developer</title>
+        <meta name="description" content="Fullstack Developer with 4+ months production experience, building software and motion-driven sites. B.Tech IT, Marwadi University." />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
       </Head>
-      <Hero />
+      <Story />
     </>
   );
 }

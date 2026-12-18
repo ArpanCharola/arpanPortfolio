@@ -1,39 +1,15 @@
 @import "tailwindcss";
 
-/* Design tokens. Light = "Soft pop" (default). Dark = "Midnight indigo". */
+/* Night studio: near-black room, one phosphor-lime accent, like a lit screen in the dark. */
 :root {
-  --background: #ffffff;
-  --foreground: #14161c;
-  --surface: #f6f4ef;
-  --muted: #5c606b;
-  --line: #e6e3db;
-  --accent: #0a5cff;
-  --accent-text: #0a5cff;
-  --accent-on: #ffffff;
-
-  --card-1: #0a5cff; --card-1-on: #ffffff;
-  --card-2: #a3f0b5; --card-2-on: #14161c;
-  --card-3: #ffe14d; --card-3-on: #14161c;
-  --card-4: #e5484d; --card-4-on: #ffffff;
-  --card-5: #ff9248; --card-5-on: #14161c;
-  color-scheme: light;
-}
-
-:root[data-theme="dark"] {
-  --background: #0d0a1a;
-  --foreground: #f5f3ff;
-  --surface: #17122b;
-  --muted: #ada6c7;
-  --line: #2c2548;
-  --accent: #6a4bf5;
-  --accent-text: #b4a6ff;
-  --accent-on: #ffffff;
-
-  --card-1: #6a4bf5; --card-1-on: #ffffff;
-  --card-2: #3e6be8; --card-2-on: #ffffff;
-  --card-3: #2bc4d9; --card-3-on: #0d0a1a;
-  --card-4: #b9a6ff; --card-4-on: #0d0a1a;
-  --card-5: #7b88a8; --card-5-on: #0d0a1a;
+  --background: #070a12;
+  --foreground: #eef2f9;
+  --surface: #0d1220;
+  --muted: #8a94a8;
+  --line: #1c2436;
+  --accent: #2f6bff;
+  --accent-text: #6f9bff;
+  --accent-on: #070a12;
   color-scheme: dark;
 }
 
@@ -46,28 +22,26 @@
   --color-accent: var(--accent);
   --color-accent-on: var(--accent-on);
   --color-accent-text: var(--accent-text);
-  --color-card-1: var(--card-1);
-  --color-card-2: var(--card-2);
-  --color-card-3: var(--card-3);
-  --color-card-4: var(--card-4);
-  --color-card-5: var(--card-5);
-  --font-sans: var(--font-hanken), system-ui, sans-serif;
-  --font-display: var(--font-bricolage), system-ui, sans-serif;
-  --font-serif: var(--font-instrument), Georgia, serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-sans: var(--font-sans-b), system-ui, sans-serif;
+  --font-display: var(--font-serif), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
 }
 
-html { scroll-behavior: smooth; }
+html { scroll-behavior: auto; background: var(--background); }
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-hanken), system-ui, sans-serif;
+  font-family: var(--font-sans-b), system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
 }
-h1, h2, h3, h4 { font-family: var(--font-bricolage), system-ui, sans-serif; text-wrap: balance; }
+h1, h2, h3, h4 { font-weight: 600; letter-spacing: -0.03em; font-family: var(--font-serif), system-ui, sans-serif; text-wrap: balance; }
+::selection { background: var(--accent); color: var(--accent-on); }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
+@keyframes story-fade { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.story-fade { animation: story-fade 0.45s cubic-bezier(0.22, 1, 0.36, 1); }

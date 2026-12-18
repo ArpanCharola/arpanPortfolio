@@ -66,18 +66,6 @@ export const projects: Project[] = [
     github: "https://github.com/ArpanCharola/Photorealistic-Floral-Synthesis-A-DCGAN-Flower-Image-Generator",
     status: "live",
   },
-  {
-    slug: "embrace-thoughts",
-    title: "Embrace Thoughts: Blog Website",
-    role: "Next.js & Content Management",
-    summary: "A fast, server-rendered blog platform on Next.js.",
-    description:
-      "A highly performant, server-rendered blog platform built on Next.js. It focuses on clean architecture, optimized routing, and SEO best practices to deliver fast, engaging technical content.",
-    techStack: ["Next.js", "React.js", "Tailwind CSS", "PostgreSQL"],
-    image: "/images/projects/blog.png",
-    github: "https://github.com/ArpanCharola/Embrace_Thoughts",
-    status: "live",
-  },
 ];
 
 export const getProject = (slug: string) => projects.find((p) => p.slug === slug);

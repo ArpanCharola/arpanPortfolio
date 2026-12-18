@@ -46,12 +46,12 @@ export default function Story() {
   useGSAP(
     () => {
       const to = (trigger: string, vars: gsap.TweenVars, start = "top bottom", end = "top top") =>
-        gsap.to(story, { ...vars, ease: "none", scrollTrigger: { trigger, start, end, scrub: 1 } });
+        gsap.to(story, { ...vars, ease: "power1.inOut", scrollTrigger: { trigger, start, end, scrub: 1.4 } });
       const mode = (trigger: string, m: number) =>
         ScrollTrigger.create({ trigger, start: "top 55%", end: "bottom 55%", onToggle: (s) => s.isActive && (story.mode = m) });
 
       gsap.to(story, { ry: reduced ? 0.5 : 0.5 + Math.PI * 2, rx: 0.12, lid: 1, ease: "none", scrollTrigger: { trigger: "#hero", start: "top top", end: "bottom top", scrub: true } });
-      to("#about", { lid: 1, wp: 1, ry: -0.3 + (reduced ? 0 : Math.PI * 2), rx: 0, px: -0.55, py: 0, glow: 1 }, "top bottom", "top 45%");
+      to("#about", { lid: 1, wp: 1, ry: -0.3 + (reduced ? 0 : Math.PI * 2), rx: 0, px: -0.55, py: 0, glow: 1 }, "top 190%", "top 40%");
       to("#skills", { ry: 0.28 + (reduced ? 0 : Math.PI * 2), px: 0.8, zoom: 0 }, "top bottom", "top 40%");
       to("#work", { ry: -0.12 + (reduced ? 0 : Math.PI * 2), px: -1.15, zoom: 0.1 });
       to("#contact", { vis: 0, ry: 0.2 + (reduced ? 0 : Math.PI * 3) }, "top bottom", "top 45%");
@@ -148,10 +148,10 @@ export default function Story() {
             <div className={`w-full md:max-w-[25rem] ${fade}`}>
               <p className={eyebrow}>(02) Stack — {String(gi + 1).padStart(2, "0")} / {String(skillGroups.length).padStart(2, "0")}</p>
               <div key={skillGroups[gi][0]} className="story-fade">
-                <h2 className="mt-3 font-display text-[clamp(2.6rem,6vw,5rem)] leading-[1]">{skillGroups[gi][0]}</h2>
+                <h2 className="mt-3 -ml-[0.05em] font-display text-[clamp(2.6rem,6vw,5rem)] leading-[1]">{skillGroups[gi][0]}</h2>
                 <ul className="mt-6 grid grid-cols-2 gap-3">
                   {skillGroups[gi][1].map((s) => (
-                    <li key={s.name} className="flex items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.04] px-3 py-2.5 text-[15px] font-medium backdrop-blur">
+                    <li key={s.name} className="flex h-14 items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.04] px-3 text-[15px] font-medium backdrop-blur">
                       <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-white to-slate-300 p-2 ring-1 ring-white/30 shadow-[0_6px_16px_-6px_rgba(0,0,0,0.7)]">
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img src={s.iconPath} alt="" width={20} height={20} className="h-full w-full object-contain" loading="lazy" />
@@ -161,9 +161,9 @@ export default function Story() {
                   ))}
                 </ul>
               </div>
-              <ol className="mt-7 flex flex-wrap gap-x-4 gap-y-1 font-mono text-[11px] uppercase tracking-[0.16em]">
+              <ol aria-hidden className="mt-8 grid grid-cols-7 gap-1.5">
                 {skillGroups.map(([g], i) => (
-                  <li key={g} className={i === gi ? "text-accent-text" : "text-muted/60"}>{g}</li>
+                  <li key={g} className={`h-[3px] rounded-full transition-colors duration-500 ${i === gi ? "bg-accent" : i < gi ? "bg-accent/40" : "bg-line"}`} />
                 ))}
               </ol>
             </div>
@@ -171,7 +171,7 @@ export default function Story() {
         </section>
 
         
-<section id="work" className="relative h-[1500vh]">
+<section id="work" className="relative h-[750vh]">
           <div className={`${wrap} sticky top-0 flex h-screen items-end pb-8 md:items-center md:pb-0`}>
             <div className={`w-full md:ml-auto md:max-w-[30rem] ${fade}`}>
               <p className={eyebrow}>(03) Work — {String(idx + 1).padStart(2, "0")} / {String(projects.length).padStart(2, "0")}</p>
@@ -231,32 +231,39 @@ export default function Story() {
           </div>
         </section>
       </main>
-      <footer className="relative z-10 overflow-hidden border-t border-line bg-background">
-        <div className={`${wrap} grid gap-10 py-14 md:grid-cols-[1.4fr_1fr_1fr]`}>
-          <div>
-            <p className="font-display text-2xl font-semibold tracking-tight">Arpan Charola</p>
-            <p className="mt-3 max-w-[30ch] text-sm leading-relaxed text-muted">Software developer. From idea to production.</p>
-            <a href="mailto:arpantech1130@gmail.com" className="mt-5 inline-block font-mono text-xs uppercase tracking-[0.2em] text-accent-text underline underline-offset-[6px]">arpantech1130@gmail.com</a>
-          </div>
-          <div>
-            <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-muted">Navigate</p>
-            <ul className="mt-4 space-y-2 text-sm">
-              {NAV.map(([id, label]) => (
-                <li key={id}><a href={`#${id}`} className="transition-colors hover:text-accent-text">{label}</a></li>
-              ))}
-            </ul>
-          </div>
-          <div>
-            <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-muted">Elsewhere</p>
-            <ul className="mt-4 space-y-2 text-sm">
-              {LINKS.slice(1).map((l) => (
-                <li key={l.label}><a href={l.href} target={l.href.startsWith("http") ? "_blank" : undefined} rel="noreferrer" className="transition-colors hover:text-accent-text">{l.label} ↗</a></li>
-              ))}
-            </ul>
+      <footer className="relative z-10 overflow-hidden border-t border-line bg-gradient-to-b from-background to-[#0a1022]">
+        <div aria-hidden className="pointer-events-none absolute left-1/2 top-0 h-64 w-[60rem] -translate-x-1/2 rounded-full bg-accent/10 blur-3xl" />
+        <div className={`${wrap} relative pt-16 md:pt-24`}>
+          <p className="font-mono text-[11px] uppercase tracking-[0.24em] text-accent-text">Have an idea?</p>
+          <a href="mailto:arpantech1130@gmail.com" className="group mt-4 flex flex-wrap items-baseline gap-x-5 font-display text-[clamp(1.9rem,5.2vw,4.4rem)] font-semibold leading-[1.05] tracking-tight">
+            <span className="break-all transition-colors group-hover:text-accent-text">arpantech1130@gmail.com</span>
+            <span aria-hidden className="text-accent-text transition-transform group-hover:translate-x-2">→</span>
+          </a>
+          <div className="mt-14 grid gap-10 border-t border-line pt-10 sm:grid-cols-3">
+            <div>
+              <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-muted">Arpan Charola</p>
+              <p className="mt-4 max-w-[26ch] text-sm leading-relaxed text-foreground/80">Software developer. From idea to production.</p>
+            </div>
+            <div>
+              <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-muted">Navigate</p>
+              <ul className="mt-4 space-y-2.5 text-sm">
+                {NAV.map(([id, label]) => (
+                  <li key={id}><a href={`#${id}`} className="transition-colors hover:text-accent-text">{label}</a></li>
+                ))}
+              </ul>
+            </div>
+            <div>
+              <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-muted">Elsewhere</p>
+              <ul className="mt-4 space-y-2.5 text-sm">
+                {LINKS.slice(1).map((l) => (
+                  <li key={l.label}><a href={l.href} target={l.href.startsWith("http") ? "_blank" : undefined} rel="noreferrer" className="transition-colors hover:text-accent-text">{l.label} ↗</a></li>
+                ))}
+              </ul>
+            </div>
           </div>
         </div>
-        <p aria-hidden className="select-none whitespace-nowrap px-5 text-center font-display text-[clamp(2.5rem,10.4vw,14rem)] font-semibold leading-[0.8] tracking-[-0.05em] text-foreground/[0.06]">ARPAN CHAROLA</p>
-        <div className={`${wrap} flex flex-wrap items-center justify-between gap-3 border-t border-line py-5 font-mono text-[11px] uppercase tracking-[0.2em] text-muted`}>
+        <p aria-hidden className="relative mt-12 select-none whitespace-nowrap px-5 text-center font-display text-[clamp(2.5rem,10.4vw,14rem)] font-semibold leading-[0.8] tracking-[-0.05em] text-foreground/[0.06]">ARPAN CHAROLA</p>
+        <div className={`${wrap} relative flex flex-wrap items-center justify-between gap-3 border-t border-line py-5 font-mono text-[11px] uppercase tracking-[0.2em] text-muted`}>
           <span>© {new Date().getFullYear()} Arpan Charola</span>
           <a href="#hero" className="transition-colors hover:text-foreground">Back to top ↑</a>
         </div>

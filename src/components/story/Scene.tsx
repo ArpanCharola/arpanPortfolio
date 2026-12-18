@@ -64,7 +64,7 @@ function Rig({ reduced }: { reduced: boolean }) {
     const g = group.current;
     const l = lid.current;
     if (!g || !l) return;
-    const k = reduced ? 1 : 1 - Math.exp(-dt * 6);
+    const k = reduced ? 1 : 1 - Math.exp(-dt * 3.2);
     const s = smooth.current;
     (["lid", "ry", "rx", "px", "py", "zoom", "glow", "proj", "vis", "wp"] as const).forEach((key) => {
       s[key] += (story[key] - s[key]) * k;

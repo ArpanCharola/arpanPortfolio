@@ -46,12 +46,12 @@ export default function Story() {
   useGSAP(
     () => {
       const to = (trigger: string, vars: gsap.TweenVars, start = "top bottom", end = "top top") =>
-        gsap.to(story, { ...vars, ease: "none", scrollTrigger: { trigger, start, end, scrub: true } });
+        gsap.to(story, { ...vars, ease: "none", scrollTrigger: { trigger, start, end, scrub: 1 } });
       const mode = (trigger: string, m: number) =>
         ScrollTrigger.create({ trigger, start: "top 55%", end: "bottom 55%", onToggle: (s) => s.isActive && (story.mode = m) });
 
-      gsap.to(story, { ry: reduced ? 0.5 : 0.5 + Math.PI * 2, rx: 0.12, lid: 0.55, wp: 1, ease: "none", scrollTrigger: { trigger: "#hero", start: "top top", end: "bottom top", scrub: true } });
-      to("#about", { lid: 1, wp: 2, ry: -0.3 + (reduced ? 0 : Math.PI * 2), rx: 0, px: -0.55, py: 0, glow: 1 });
+      gsap.to(story, { ry: reduced ? 0.5 : 0.5 + Math.PI * 2, rx: 0.12, lid: 1, ease: "none", scrollTrigger: { trigger: "#hero", start: "top top", end: "bottom top", scrub: true } });
+      to("#about", { lid: 1, wp: 1, ry: -0.3 + (reduced ? 0 : Math.PI * 2), rx: 0, px: -0.55, py: 0, glow: 1 }, "top bottom", "top 45%");
       to("#skills", { ry: 0.28 + (reduced ? 0 : Math.PI * 2), px: 0.8, zoom: 0 }, "top bottom", "top 40%");
       to("#work", { ry: -0.12 + (reduced ? 0 : Math.PI * 2), px: -1.15, zoom: 0.1 });
       to("#contact", { vis: 0, ry: 0.2 + (reduced ? 0 : Math.PI * 3) }, "top bottom", "top 45%");
@@ -60,8 +60,12 @@ export default function Story() {
         start: "top top",
         end: "bottom bottom",
         onUpdate: (s) => {
-          story.wp = 2 + s.progress * 2;
-          setGi(Math.min(skillGroups.length - 1, Math.floor(s.progress * skillGroups.length)));
+          const n = skillGroups.length;
+          const g = s.progress * n;
+          const i = Math.min(n - 1, Math.floor(g));
+          const k = Math.min(1, Math.max(0, (g - i - 0.6) / 0.4));
+          story.wp = 2 + i + (i < n - 1 ? k * k * (3 - 2 * k) : 0);
+          setGi(i);
         },
       });
       mode("#hero", 0);
@@ -78,7 +82,7 @@ export default function Story() {
         onUpdate: (s) => {
           const p = Math.min(0.9999, Math.max(0, s.progress)) * (n - 1) * 1.0001;
           story.proj = Math.min(n - 1, p);
-          setIdx(Math.min(n - 1, Math.floor(p + 0.15)));
+          setIdx(Math.min(n - 1, Math.floor(p + 0.2)));
         },
       });
       gsap.utils.toArray<HTMLElement>("[data-rise]").forEach((el) =>
@@ -125,7 +129,7 @@ export default function Story() {
               <h2 className={h2} data-rise>Solving real problems for <span className="text-accent-text">real people.</span></h2>
               <dl className="mt-10">
                 {[
-                  ["Education", "B.Tech IT — Marwadi University, Rajkot. 8.25 CGPA, graduating 2026."],
+                  ["Education", "B.Tech IT — Marwadi University, Rajkot. 8.25 CGPA, graduated in 2026."],
                   ["Now", "Fullstack Developer with 4+ months production experience — building software and motion-driven sites."],
                   ["Why", "Full-stack, motion, and AI where it helps."],
                 ].map(([t, b]) => (
@@ -139,7 +143,7 @@ export default function Story() {
           </div>
         </section>
 
-        <section id="skills" className="relative h-[560vh]">
+        <section id="skills" className="relative h-[770vh]">
           <div className={`${wrap} sticky top-0 flex h-screen items-end pb-8 md:items-center md:pb-0`}>
             <div className={`w-full md:max-w-[25rem] ${fade}`}>
               <p className={eyebrow}>(02) Stack — {String(gi + 1).padStart(2, "0")} / {String(skillGroups.length).padStart(2, "0")}</p>
@@ -147,8 +151,8 @@ export default function Story() {
                 <h2 className="mt-3 font-display text-[clamp(2.6rem,6vw,5rem)] leading-[1]">{skillGroups[gi][0]}</h2>
                 <ul className="mt-6 grid grid-cols-2 gap-3">
                   {skillGroups[gi][1].map((s) => (
-                    <li key={s.name} className="flex items-center gap-3 rounded-xl border border-line bg-surface/70 px-3 py-2.5 text-[15px]">
-                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#e9eef8] p-1.5">
+                    <li key={s.name} className="flex items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.04] px-3 py-2.5 text-[15px] font-medium backdrop-blur">
+                      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-white to-slate-300 p-2 ring-1 ring-white/30 shadow-[0_6px_16px_-6px_rgba(0,0,0,0.7)]">
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img src={s.iconPath} alt="" width={20} height={20} className="h-full w-full object-contain" loading="lazy" />
                       </span>
@@ -167,7 +171,7 @@ export default function Story() {
         </section>
 
         
-<section id="work" className="relative h-[1100vh]">
+<section id="work" className="relative h-[1500vh]">
           <div className={`${wrap} sticky top-0 flex h-screen items-end pb-8 md:items-center md:pb-0`}>
             <div className={`w-full md:ml-auto md:max-w-[30rem] ${fade}`}>
               <p className={eyebrow}>(03) Work — {String(idx + 1).padStart(2, "0")} / {String(projects.length).padStart(2, "0")}</p>

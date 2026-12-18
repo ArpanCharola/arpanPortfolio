@@ -66,7 +66,7 @@ function paintProject(ctx: CanvasRenderingContext2D, p: Project, idx: number, im
   ctx.restore();
 }
 
-export const WALLPAPERS = 5;
+export const WALLPAPERS = 9;
 
 function cover(ctx: CanvasRenderingContext2D, img: HTMLImageElement, alpha: number) {
   if (!img.complete || !img.naturalWidth) return;
@@ -106,7 +106,7 @@ export function paintScreen(
     const t = Math.min(Math.max(state.proj, 0), n - 1);
     const i = Math.min(Math.floor(t), n - 1);
     const frac = t - i;
-    const f = frac < 0.7 ? 0 : (frac - 0.7) / 0.3;
+    const f = frac < 0.6 ? 0 : (frac - 0.6) / 0.4;
     const sm = f * f * (3 - 2 * f);
     paintProject(ctx, projects[i], i, images[projects[i].slug], fonts, 1);
     if (sm > 0 && i + 1 < n) paintProject(ctx, projects[i + 1], i + 1, images[projects[i + 1].slug], fonts, sm);

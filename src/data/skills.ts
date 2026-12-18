@@ -10,6 +10,7 @@ export const allSkills = [
     { name: "Tailwind CSS", iconPath: "/images/icons/tailwind.png", group: "Fullstack" },
     { name: "JavaScript", iconPath: "/images/icons/javascript.png", group: "Fullstack" },
     { name: "HTML", iconPath: "/images/icons/html.png", group: "Fullstack" },
+    { name: "Three.js", iconPath: "/images/icons/threejs.svg", group: "Fullstack" },
     
     // Programming & Core
     { name: "Python", iconPath: "/images/icons/python.png", group: "Programming" },
@@ -34,7 +35,18 @@ export const allSkills = [
     { name: "Git", iconPath: "/images/icons/git.png", group: "Tools" },
     { name: "GitHub", iconPath: "/images/icons/github.png", group: "Tools" },
     { name: "Postman", iconPath: "/images/icons/postman.png", group: "Tools" },
-    { name: "Android Studio", iconPath: "/images/icons/androidstudio.png", group: "Tools" },
+    { name: "Playwright", iconPath: "/images/icons/playwright.svg", group: "Tools" },
+
+    // AI Tools
+    { name: "Claude Code", iconPath: "/images/icons/claudecode.svg", group: "AI Tools" },
+    { name: "Codex", iconPath: "/images/icons/codex.svg", group: "AI Tools" },
+
+    // Deployment
+    { name: "Docker", iconPath: "/images/icons/docker.svg", group: "Deployment" },
+    { name: "Cloudflare R2", iconPath: "/images/icons/cloudflarer2.svg", group: "Deployment" },
+    { name: "Railway", iconPath: "/images/icons/railway.svg", group: "Deployment" },
+    { name: "Vercel", iconPath: "/images/icons/vercel.svg", group: "Deployment" },
+    { name: "cPanel", iconPath: "/images/icons/cpanel.svg", group: "Deployment" },
 ];
 
 // Helper function to group the skills by category

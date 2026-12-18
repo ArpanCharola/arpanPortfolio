@@ -1,5 +1,4 @@
 import { useState, type FormEvent } from "react";
-import emailjs from "@emailjs/browser";
 
 type Status = "idle" | "sending" | "success" | "error";
 
@@ -14,10 +13,6 @@ export default function ContactForm() {
   const [status, setStatus] = useState<Status>("idle");
   const [error, setError] = useState("");
 
-  const serviceId = process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID;
-  const templateId = process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID;
-  const publicKey = process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY;
-
   const onSubmit = async (e: FormEvent) => {
     e.preventDefault();
     if (honey) return; // bot
@@ -26,19 +21,24 @@ export default function ContactForm() {
       setStatus("error");
       return;
     }
-    if (!serviceId || !templateId || !publicKey) {
-      window.location.href = `mailto:arpantech1130@gmail.com?subject=${encodeURIComponent(`Portfolio message from ${name}`)}&body=${encodeURIComponent(`${message}\n\n${name} (${email})`)}`;
-      return;
-    }
     setStatus("sending");
     setError("");
     try {
-      await emailjs.send(
-        serviceId,
-        templateId,
-        { from_name: name, from_email: email, message },
-        publicKey,
-      );
+      const res = await fetch("https://formsubmit.co/ajax/arpantech1130@gmail.com", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          name,
+          email,
+          message,
+          _replyto: email,
+          _subject: `Portfolio message from ${name}`,
+          _template: "table",
+          _captcha: "false",
+        }),
+      });
+      const data: { success?: string | boolean } = await res.json();
+      if (!res.ok || String(data.success) !== "true") throw new Error("send failed");
       setStatus("success");
       setName("");
       setEmail("");

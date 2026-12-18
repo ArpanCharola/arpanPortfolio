@@ -1,4 +1,4 @@
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowDownToLine, ArrowUpRight, Github, Linkedin, Mail } from "lucide-react";
@@ -6,6 +6,8 @@ import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { willLoaderPlay } from "@/components/layout/loaderState";
 import { RESUME_HREF } from "@/components/layout/navLinks";
+import DitherSphere from "./DitherSphere";
+import ProximityText from "./ProximityText";
 
 gsap.registerPlugin(useGSAP);
 
@@ -16,9 +18,9 @@ const SOCIALS = [
 ];
 
 const SHOTS = [
-  { src: "/images/projects/bss.png", alt: "Bharat Sanskriti website", pos: "lg:left-0 lg:top-6 lg:-rotate-3", z: "z-10" },
-  { src: "/images/projects/blog.png", alt: "Embrace Thoughts blog", pos: "lg:left-[18%] lg:top-[34%] lg:rotate-2", z: "z-20" },
-  { src: "/images/projects/ml.png", alt: "Photorealistic floral synthesis output", pos: "lg:left-[36%] lg:top-[68%] lg:-rotate-1", z: "z-30" },
+  { src: "/images/projects/bss.png", alt: "Bharat Sanskriti website" },
+  { src: "/images/projects/blog.png", alt: "Embrace Thoughts blog" },
+  { src: "/images/projects/ml.png", alt: "Photorealistic floral synthesis output" },
 ];
 
 const INDEX = [
@@ -30,6 +32,13 @@ const INDEX = [
 
 export default function Hero() {
   const root = useRef<HTMLDivElement>(null);
+  const [time, setTime] = useState("");
+  useEffect(() => {
+    const fmt = () => new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: "Asia/Kolkata" }).format(new Date());
+    setTime(fmt() + " IST");
+    const id = window.setInterval(() => setTime(fmt() + " IST"), 30000);
+    return () => window.clearInterval(id);
+  }, []);
 
   useGSAP(
     () => {
@@ -37,8 +46,7 @@ export default function Hero() {
       mm.add("(prefers-reduced-motion: no-preference)", () => {
         const tl = gsap.timeline({ delay: willLoaderPlay() ? 1.2 : 0.05 });
         tl.from("[data-line]", { yPercent: 105, duration: 1.1, ease: "expo.out", stagger: 0.1 })
-          .from("[data-fade]", { y: 16, opacity: 0, duration: 0.8, ease: "power3.out", stagger: 0.08 }, 0.4)
-          .from("[data-shot]", { y: 60, opacity: 0, duration: 1.1, ease: "expo.out", stagger: 0.12 }, 0.3);
+          .from("[data-fade]", { y: 16, opacity: 0, duration: 0.8, ease: "power3.out", stagger: 0.08 }, 0.4);
       });
       return () => mm.revert();
     },
@@ -46,57 +54,58 @@ export default function Hero() {
   );
 
   return (
-    <div ref={root} className="mx-auto max-w-[1240px] px-5 pb-32 pt-28 md:px-10 md:pt-36">
-      <section className="grid items-start gap-14 lg:grid-cols-[1.05fr_0.95fr] lg:gap-10">
-        <div>
-          <p data-fade className="text-base text-muted md:text-lg">
-            Software developer · Fullstack · Frontend · AI engineer
-          </p>
-          <h1 className="mt-5 font-display text-[clamp(3.5rem,15vw,8.5rem)] font-bold leading-[0.9] tracking-[-0.04em]">
-            <span className="block overflow-hidden pb-[0.06em]"><span data-line className="block">Arpan</span></span>
-            <span className="block overflow-hidden pb-[0.06em]"><span data-line className="block text-accent-text">Charola</span></span>
-          </h1>
-          <p data-fade className="mt-8 max-w-[46ch] text-lg leading-relaxed text-muted md:text-xl">
-            Building production-grade software professionally, and exploring AI-integrated projects on my own time.
-          </p>
-          <div data-fade className="mt-9 flex flex-wrap items-center gap-3">
-            <Link href="/projects" className="inline-flex h-12 items-center gap-2 rounded-full bg-accent px-6 font-medium text-accent-on transition-transform hover:-translate-y-0.5">
-              View projects <ArrowUpRight size={18} aria-hidden />
-            </Link>
-            <a href={RESUME_HREF} download className="inline-flex h-12 items-center gap-2 rounded-full border border-line px-6 font-medium transition-colors hover:bg-surface">
-              <ArrowDownToLine size={18} aria-hidden /> Resume
-            </a>
-            <ul className="ml-1 flex items-center gap-2" aria-label="Social links">
-              {SOCIALS.map(({ label, href, Icon, external }) => (
-                <li key={label}>
-                  <a
-                    href={href}
-                    aria-label={label}
-                    {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                    className="grid size-11 place-items-center rounded-full text-muted transition-colors hover:bg-surface hover:text-foreground"
-                  >
-                    <Icon size={20} aria-hidden />
-                  </a>
-                </li>
-              ))}
-            </ul>
+    <div ref={root}>
+      <section className="relative isolate flex min-h-svh flex-col justify-end overflow-hidden px-5 pb-28 pt-28 md:px-10 md:pb-24">
+        <DitherSphere className="absolute inset-0 -z-10 h-full w-full" />
+        <div className="mx-auto w-full max-w-[1240px]">
+          <div data-fade className="mb-6 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-muted md:text-base">
+            <span>Software developer · Fullstack · Frontend · AI engineer</span>
+            <span className="hidden sm:inline" aria-hidden>·</span>
+            <span suppressHydrationWarning>Local time {time}</span>
           </div>
-        </div>
-
-        <div className="relative lg:h-[560px]" aria-label="Selected work">
-          <div className="grid grid-cols-3 gap-3 lg:block">
-            {SHOTS.map((s) => (
-              <div
-                key={s.src}
-                data-shot
-                className={`relative aspect-[4/5] overflow-hidden rounded-xl border border-line bg-surface shadow-[0_24px_48px_-28px_rgba(0,0,0,.5)] lg:absolute lg:aspect-[16/10] lg:w-[64%] ${s.pos} ${s.z}`}
-              >
-                <Image src={s.src} alt={s.alt} fill sizes="(min-width:1024px) 400px, 33vw" className="object-cover object-top" />
-              </div>
-            ))}
+          <h1 className="font-display text-[clamp(3.75rem,16vw,11rem)] leading-[0.88] tracking-[-0.04em]">
+            <span className="block overflow-hidden pb-[0.08em]"><span data-line className="block"><ProximityText text="Arpan" /></span></span>
+            <span className="block overflow-hidden pb-[0.08em] text-accent-text"><span data-line className="block"><ProximityText text="Charola" /></span></span>
+          </h1>
+          <div className="mt-8 grid items-end gap-8 md:grid-cols-[1fr_auto]">
+            <p data-fade className="max-w-[46ch] text-lg leading-relaxed text-muted md:text-xl">
+              Building production-grade software professionally, and exploring AI-integrated projects on my own time.
+            </p>
+            <div data-fade className="flex flex-wrap items-center gap-3">
+              <Link href="/projects" className="inline-flex h-12 items-center gap-2 rounded-full bg-accent px-6 font-medium text-accent-on transition-transform hover:-translate-y-0.5">
+                View projects <ArrowUpRight size={18} aria-hidden />
+              </Link>
+              <a href={RESUME_HREF} download className="inline-flex h-12 items-center gap-2 rounded-full border border-line bg-background/60 px-6 font-medium backdrop-blur transition-colors hover:bg-surface">
+                <ArrowDownToLine size={18} aria-hidden /> Resume
+              </a>
+              <ul className="ml-1 flex items-center gap-2" aria-label="Social links">
+                {SOCIALS.map(({ label, href, Icon, external }) => (
+                  <li key={label}>
+                    <a
+                      href={href}
+                      aria-label={label}
+                      {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                      className="grid size-11 place-items-center rounded-full text-muted transition-colors hover:bg-surface hover:text-foreground"
+                    >
+                      <Icon size={20} aria-hidden />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         </div>
       </section>
+
+      <div className="mx-auto max-w-[1240px] px-5 pb-32 pt-16 md:px-10 md:pt-24">
+        <h2 className="font-display text-3xl font-bold tracking-tight md:text-5xl">Recent work</h2>
+        <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-3">
+          {SHOTS.map((s) => (
+            <Link key={s.src} href="/projects" className="group relative block aspect-[16/10] overflow-hidden rounded-xl border border-line bg-surface">
+              <Image src={s.src} alt={s.alt} fill sizes="(min-width:640px) 400px, 100vw" className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.04]" />
+            </Link>
+          ))}
+        </div>
 
       <nav aria-label="Explore" className="mt-24 border-t border-line md:mt-32">
         <ul>
@@ -113,6 +122,7 @@ export default function Hero() {
           ))}
         </ul>
       </nav>
+      </div>
     </div>
   );
 }

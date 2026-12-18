@@ -3,7 +3,7 @@ import { useState, type FormEvent } from "react";
 type Status = "idle" | "sending" | "success" | "error";
 
 const field =
-  "w-full rounded-xl border border-line bg-surface px-4 py-3.5 text-[15px] text-foreground placeholder:text-muted/70 focus:border-accent focus:outline-none";
+  "w-full rounded-xl border border-line bg-background/70 px-4 py-3.5 text-[15px] text-foreground placeholder:text-muted/60 transition-colors focus:border-accent focus:outline-none focus:ring-4 focus:ring-accent/15";
 
 export default function ContactForm() {
   const [name, setName] = useState("");
@@ -50,26 +50,30 @@ export default function ContactForm() {
   };
 
   return (
-    <form onSubmit={onSubmit} noValidate className="space-y-5">
+    <form onSubmit={onSubmit} noValidate className="space-y-5 rounded-2xl border border-line bg-surface p-6 shadow-[0_30px_80px_-30px_rgba(47,107,255,0.35)] md:p-8">
+      <div className="flex items-baseline justify-between">
+        <h3 className="font-display text-xl font-semibold tracking-tight">Send a message</h3>
+        <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-muted">Replies within a day</span>
+      </div>
       <div>
-        <label htmlFor="cf-name" className="mb-2 block font-mono text-xs uppercase tracking-widest text-muted">
+        <label htmlFor="cf-name" className="mb-2 block font-mono text-[11px] uppercase tracking-[0.18em] text-muted">
           Name
         </label>
         <input id="cf-name" name="name" type="text" autoComplete="name" required className={field}
           placeholder="Your name" value={name} onChange={(e) => setName(e.target.value)} />
       </div>
       <div>
-        <label htmlFor="cf-email" className="mb-2 block font-mono text-xs uppercase tracking-widest text-muted">
+        <label htmlFor="cf-email" className="mb-2 block font-mono text-[11px] uppercase tracking-[0.18em] text-muted">
           Email
         </label>
         <input id="cf-email" name="email" type="email" autoComplete="email" required className={field}
           placeholder="you@example.com" value={email} onChange={(e) => setEmail(e.target.value)} />
       </div>
       <div>
-        <label htmlFor="cf-message" className="mb-2 block font-mono text-xs uppercase tracking-widest text-muted">
+        <label htmlFor="cf-message" className="mb-2 block font-mono text-[11px] uppercase tracking-[0.18em] text-muted">
           Message
         </label>
-        <textarea id="cf-message" name="message" rows={6} required className={`${field} resize-none`}
+        <textarea id="cf-message" name="message" rows={5} required className={`${field} resize-none`}
           placeholder="Tell me a bit about what you have in mind" value={message}
           onChange={(e) => setMessage(e.target.value)} />
       </div>
@@ -81,13 +85,13 @@ export default function ContactForm() {
       <button
         type="submit"
         disabled={status === "sending"}
-        className="inline-flex items-center gap-2 rounded-full bg-accent px-7 py-3.5 text-[15px] font-medium text-accent-on transition-transform duration-200 hover:-translate-y-0.5 disabled:opacity-60 disabled:hover:translate-y-0"
+        className="group flex w-full items-center justify-center gap-2 rounded-xl bg-accent px-7 py-4 text-[15px] font-semibold text-white transition-all duration-200 hover:brightness-110 disabled:opacity-60"
       >
-        {status === "sending" ? "Sending..." : "Send message"}
+        {status === "sending" ? "Sending..." : <>Send message <span aria-hidden className="transition-transform group-hover:translate-x-1">→</span></>}
       </button>
       <div aria-live="polite" className="min-h-6 text-sm">
-        {status === "success" && <p className="text-foreground">Thanks, your message is on its way. I will reply soon.</p>}
-        {status === "error" && <p role="alert" className="text-foreground underline decoration-card-4 decoration-2 underline-offset-4">{error}</p>}
+        {status === "success" && <p className="rounded-xl border border-accent/40 bg-accent/10 px-4 py-3 text-foreground">Thanks, your message is on its way. I will reply soon.</p>}
+        {status === "error" && <p role="alert" className="text-foreground underline decoration-accent decoration-2 underline-offset-4">{error}</p>}
       </div>
     </form>
   );

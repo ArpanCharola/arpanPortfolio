@@ -12,6 +12,8 @@ gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 const Scene = dynamic(() => import("./Scene"), { ssr: false });
 
+const skillGroups = Object.entries(groupedSkills);
+
 const NAV = [
   ["about", "About"],
   ["skills", "Skills"],
@@ -32,6 +34,7 @@ const wrap = "mx-auto w-full max-w-[1240px] px-5 md:px-10";
 export default function Story() {
   const root = useRef<HTMLDivElement>(null);
   const [idx, setIdx] = useState(0);
+  const [gi, setGi] = useState(0);
   const [reduced, setReduced] = useState(false);
   const [ready, setReady] = useState(false);
 
@@ -47,11 +50,20 @@ export default function Story() {
       const mode = (trigger: string, m: number) =>
         ScrollTrigger.create({ trigger, start: "top 55%", end: "bottom 55%", onToggle: (s) => s.isActive && (story.mode = m) });
 
-      gsap.to(story, { ry: reduced ? 0.5 : 0.5 + Math.PI * 2, rx: 0.12, ease: "none", scrollTrigger: { trigger: "#hero", start: "top top", end: "bottom top", scrub: true } });
-      to("#about", { lid: 1, ry: -0.3 + (reduced ? 0 : Math.PI * 2), rx: 0, px: -0.55, py: 0, glow: 1 });
-      to("#skills", { ry: 0.28 + (reduced ? 0 : Math.PI * 2), px: 0.7, zoom: 0 }, "top bottom", "top 40%");
+      gsap.to(story, { ry: reduced ? 0.5 : 0.5 + Math.PI * 2, rx: 0.12, lid: 0.55, wp: 1, ease: "none", scrollTrigger: { trigger: "#hero", start: "top top", end: "bottom top", scrub: true } });
+      to("#about", { lid: 1, wp: 2, ry: -0.3 + (reduced ? 0 : Math.PI * 2), rx: 0, px: -0.55, py: 0, glow: 1 });
+      to("#skills", { ry: 0.28 + (reduced ? 0 : Math.PI * 2), px: 0.8, zoom: 0 }, "top bottom", "top 40%");
       to("#work", { ry: -0.12 + (reduced ? 0 : Math.PI * 2), px: -1.15, zoom: 0.1 });
       to("#contact", { vis: 0, ry: 0.2 + (reduced ? 0 : Math.PI * 3) }, "top bottom", "top 45%");
+      ScrollTrigger.create({
+        trigger: "#skills",
+        start: "top top",
+        end: "bottom bottom",
+        onUpdate: (s) => {
+          story.wp = 2 + s.progress * 2;
+          setGi(Math.min(skillGroups.length - 1, Math.floor(s.progress * skillGroups.length)));
+        },
+      });
       mode("#hero", 0);
       mode("#about", 1);
       mode("#skills", 2);
@@ -96,13 +108,12 @@ export default function Story() {
       </div>
 
       <main className="relative z-10">
-        <section id="hero" className="relative flex h-[120vh] items-start">
+        <section id="hero" className="relative flex h-[240vh] items-start">
           <div className={`${wrap} sticky top-0 flex h-screen flex-col justify-end pb-14 md:justify-center md:pb-0`}>
             <p className={eyebrow}>Software developer · Fullstack · Frontend · AI</p>
             <h1 className="mt-5 font-display text-[clamp(3.4rem,9vw,8.2rem)] leading-[0.86] tracking-[-0.035em]">
               Arpan<br /><span className="text-accent-text">Charola</span>
             </h1>
-            <p className="mt-6 max-w-[30ch] text-lg text-muted md:text-xl">From idea to production — I build software that works.</p>
             <p className="mt-10 font-mono text-[11px] uppercase tracking-[0.24em] text-muted">Scroll to open the laptop ↓</p>
           </div>
         </section>
@@ -128,35 +139,35 @@ export default function Story() {
           </div>
         </section>
 
-        <section id="skills" className="relative flex min-h-[130vh] items-end md:items-center">
-          <div className={`${wrap} pb-16 md:pb-0`}>
-            <div className={`md:max-w-[34rem] ${fade}`}>
-              <p className={eyebrow} data-rise>(02) Stack</p>
-              <h2 className="mt-3 font-display text-[clamp(1.8rem,3.2vw,2.8rem)] leading-[1.05]" data-rise>The tools behind <span className="text-accent-text">the work.</span></h2>
-              <div className="mt-6 columns-2 gap-x-8">
-                {Object.entries(groupedSkills).map(([g, list]) => (
-                  <div key={g} data-rise className="mb-5 break-inside-avoid">
-                    <h3 className="border-b border-line pb-2 font-mono text-[11px] font-medium uppercase tracking-[0.2em] text-accent-text">{g}</h3>
-                    <ul className="mt-2">
-                      {list.map((s) => (
-                        <li key={s.name} className="flex items-center gap-2.5 py-[2px] text-[13px] text-foreground/90">
-                          <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded bg-[#e9eef8] p-[3px]">
-                            {/* eslint-disable-next-line @next/next/no-img-element */}
-                            <img src={s.iconPath} alt="" width={14} height={14} className="h-full w-full object-contain" loading="lazy" />
-                          </span>
-                          {s.name}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                ))}
+        <section id="skills" className="relative h-[560vh]">
+          <div className={`${wrap} sticky top-0 flex h-screen items-end pb-8 md:items-center md:pb-0`}>
+            <div className={`w-full md:max-w-[25rem] ${fade}`}>
+              <p className={eyebrow}>(02) Stack — {String(gi + 1).padStart(2, "0")} / {String(skillGroups.length).padStart(2, "0")}</p>
+              <div key={skillGroups[gi][0]} className="story-fade">
+                <h2 className="mt-3 font-display text-[clamp(2.6rem,6vw,5rem)] leading-[1]">{skillGroups[gi][0]}</h2>
+                <ul className="mt-6 grid grid-cols-2 gap-3">
+                  {skillGroups[gi][1].map((s) => (
+                    <li key={s.name} className="flex items-center gap-3 rounded-xl border border-line bg-surface/70 px-3 py-2.5 text-[15px]">
+                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#e9eef8] p-1.5">
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img src={s.iconPath} alt="" width={20} height={20} className="h-full w-full object-contain" loading="lazy" />
+                      </span>
+                      {s.name}
+                    </li>
+                  ))}
+                </ul>
               </div>
+              <ol className="mt-7 flex flex-wrap gap-x-4 gap-y-1 font-mono text-[11px] uppercase tracking-[0.16em]">
+                {skillGroups.map(([g], i) => (
+                  <li key={g} className={i === gi ? "text-accent-text" : "text-muted/60"}>{g}</li>
+                ))}
+              </ol>
             </div>
           </div>
         </section>
 
         
-<section id="work" className="relative h-[600vh]">
+<section id="work" className="relative h-[1100vh]">
           <div className={`${wrap} sticky top-0 flex h-screen items-end pb-8 md:items-center md:pb-0`}>
             <div className={`w-full md:ml-auto md:max-w-[30rem] ${fade}`}>
               <p className={eyebrow}>(03) Work — {String(idx + 1).padStart(2, "0")} / {String(projects.length).padStart(2, "0")}</p>

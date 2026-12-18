@@ -1,5 +1,4 @@
 import { projects, type Project } from "@/data/projects";
-import { groupedSkills } from "@/data/skills";
 
 export const SCREEN_W = 1280;
 export const SCREEN_H = 804; // 2.9 x 1.82 aspect
@@ -10,12 +9,6 @@ const BG = "#080b13";
 const ACCENT = "#6f9bff";
 const FG = "#eef2f9";
 const MUTED = "#8a94a8";
-
-const IDLE: Record<number, { eyebrow: string; line: string }> = {
-  0: { eyebrow: "Arpan Charola", line: "From idea to production." },
-  1: { eyebrow: "About", line: "Solving real problems for real people." },
-  4: { eyebrow: "Contact", line: "Say hello." },
-};
 
 function wrap(ctx: CanvasRenderingContext2D, text: string, maxW: number): string[] {
   const words = text.split(" ");
@@ -40,33 +33,6 @@ function backdrop(ctx: CanvasRenderingContext2D, glowX = 0.75) {
   g.addColorStop(1, "rgba(47,107,255,0)");
   ctx.fillStyle = g;
   ctx.fillRect(0, 0, SCREEN_W, SCREEN_H);
-}
-
-function paintIdle(ctx: CanvasRenderingContext2D, mode: number, f: Fonts) {
-  const c = IDLE[mode] ?? IDLE[0];
-  backdrop(ctx);
-  ctx.fillStyle = ACCENT;
-  ctx.font = `500 26px ${f.mono}`;
-  ctx.fillText(c.eyebrow.toUpperCase(), 90, 250);
-  ctx.fillStyle = FG;
-  ctx.font = `600 96px ${f.display}`;
-  wrap(ctx, c.line, SCREEN_W - 180).forEach((l, i) => ctx.fillText(l, 90, 350 + i * 108));
-}
-
-function paintSkills(ctx: CanvasRenderingContext2D, f: Fonts) {
-  backdrop(ctx, 0.2);
-  const groups = Object.entries(groupedSkills);
-  const colW = (SCREEN_W - 180) / 2;
-  groups.forEach(([name, skills], i) => {
-    const x = 90 + (i % 2) * colW;
-    const y = 120 + Math.floor(i / 2) * 170;
-    ctx.fillStyle = ACCENT;
-    ctx.font = `500 22px ${f.mono}`;
-    ctx.fillText(name.toUpperCase(), x, y);
-    ctx.fillStyle = FG;
-    ctx.font = `500 25px ${f.sans}`;
-    wrap(ctx, skills.map((s) => s.name).join("  ·  "), colW - 50).slice(0, 3).forEach((l, j) => ctx.fillText(l, x, y + 40 + j * 36));
-  });
 }
 
 function paintProject(ctx: CanvasRenderingContext2D, p: Project, idx: number, img: HTMLImageElement | undefined, f: Fonts, alpha: number) {
@@ -100,9 +66,38 @@ function paintProject(ctx: CanvasRenderingContext2D, p: Project, idx: number, im
   ctx.restore();
 }
 
+export const WALLPAPERS = 5;
+
+function cover(ctx: CanvasRenderingContext2D, img: HTMLImageElement, alpha: number) {
+  if (!img.complete || !img.naturalWidth) return;
+  const k = Math.max(SCREEN_W / img.naturalWidth, SCREEN_H / img.naturalHeight);
+  const w = img.naturalWidth * k;
+  const h = img.naturalHeight * k;
+  ctx.globalAlpha = alpha;
+  ctx.drawImage(img, (SCREEN_W - w) / 2, (SCREEN_H - h) / 2, w, h);
+  ctx.globalAlpha = 1;
+}
+
+function paintWallpaper(ctx: CanvasRenderingContext2D, wp: number, images: Record<string, HTMLImageElement | undefined>) {
+  ctx.fillStyle = BG;
+  ctx.fillRect(0, 0, SCREEN_W, SCREEN_H);
+  const t = Math.min(Math.max(wp, 0), WALLPAPERS - 1);
+  const i = Math.min(Math.floor(t), WALLPAPERS - 1);
+  const f = t - i;
+  const a = images["wp" + i];
+  const b = images["wp" + (i + 1)];
+  if (a) cover(ctx, a, 1);
+  if (b && f > 0) cover(ctx, b, f);
+  const g = ctx.createLinearGradient(0, SCREEN_H * 0.6, 0, SCREEN_H);
+  g.addColorStop(0, "rgba(0,0,0,0)");
+  g.addColorStop(1, "rgba(0,0,0,0.45)");
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, SCREEN_W, SCREEN_H);
+}
+
 export function paintScreen(
   ctx: CanvasRenderingContext2D,
-  state: { mode: number; proj: number },
+  state: { mode: number; proj: number; wp: number },
   images: Record<string, HTMLImageElement | undefined>,
   fonts: Fonts,
 ) {
@@ -115,6 +110,5 @@ export function paintScreen(
     const sm = f * f * (3 - 2 * f);
     paintProject(ctx, projects[i], i, images[projects[i].slug], fonts, 1);
     if (sm > 0 && i + 1 < n) paintProject(ctx, projects[i + 1], i + 1, images[projects[i + 1].slug], fonts, sm);
-  } else if (state.mode === 2) paintSkills(ctx, fonts);
-  else paintIdle(ctx, state.mode, fonts);
+  } else paintWallpaper(ctx, state.wp, images);
 }

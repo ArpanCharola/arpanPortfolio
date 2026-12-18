@@ -4,7 +4,7 @@ import { Environment, Lightformer } from "@react-three/drei";
 import * as THREE from "three";
 import Laptop from "./Laptop";
 import { story } from "./state";
-import { paintScreen, SCREEN_H, SCREEN_W, type Fonts } from "./screen";
+import { paintScreen, SCREEN_H, SCREEN_W, WALLPAPERS, type Fonts } from "./screen";
 import { projects } from "@/data/projects";
 
 const OPEN = 1.83; // ~105deg
@@ -34,11 +34,19 @@ function Rig({ reduced }: { reduced: boolean }) {
 
   const images = useRef<Record<string, HTMLImageElement | undefined>>({});
   const fonts = useRef<Fonts | null>(null);
-  const last = useRef({ mode: -1, proj: -1 });
+  const last = useRef({ mode: -1, proj: -1, wp: -1 });
   const smooth = useRef({ ...story });
 
   useEffect(() => {
     fonts.current = readFonts();
+    for (let i = 0; i < WALLPAPERS; i++) {
+      const img = new Image();
+      img.onload = () => {
+        images.current["wp" + i] = img;
+        last.current.mode = -1;
+      };
+      img.src = `/images/wallpapers/w${i + 1}.jpg`;
+    }
     projects.forEach((p) => {
       if (!p.image) return;
       const img = new Image();
@@ -58,7 +66,7 @@ function Rig({ reduced }: { reduced: boolean }) {
     if (!g || !l) return;
     const k = reduced ? 1 : 1 - Math.exp(-dt * 6);
     const s = smooth.current;
-    (["lid", "ry", "rx", "px", "py", "zoom", "glow", "proj", "vis"] as const).forEach((key) => {
+    (["lid", "ry", "rx", "px", "py", "zoom", "glow", "proj", "vis", "wp"] as const).forEach((key) => {
       s[key] += (story[key] - s[key]) * k;
     });
     s.mode = story.mode;
@@ -77,14 +85,14 @@ function Rig({ reduced }: { reduced: boolean }) {
     camera.position.set(0, 2.1 - s.zoom * 0.9, 7.2 - s.zoom * 1.4);
     camera.lookAt(0, 0.6 + s.zoom * 0.2, 0);
 
-    const m = Math.abs(story.proj - last.current.proj) > 0.004 || story.mode !== last.current.mode;
+    const m = Math.abs(story.proj - last.current.proj) > 0.004 || story.mode !== last.current.mode || Math.abs(story.wp - last.current.wp) > 0.004;
     if (m && fonts.current) {
       const ctx = canvas.getContext("2d");
       if (ctx) {
-        paintScreen(ctx, { mode: story.mode, proj: story.proj }, images.current, fonts.current);
+        paintScreen(ctx, { mode: story.mode, proj: story.proj, wp: story.wp }, images.current, fonts.current);
         tex.needsUpdate = true;
       }
-      last.current = { mode: story.mode, proj: story.proj };
+      last.current = { mode: story.mode, proj: story.proj, wp: story.wp };
     }
   });
 

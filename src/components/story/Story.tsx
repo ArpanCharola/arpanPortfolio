@@ -176,32 +176,48 @@ export default function Story() {
             <div className={`w-full md:ml-auto md:max-w-[30rem] ${fade}`}>
               <p className={eyebrow}>(03) Work — {String(idx + 1).padStart(2, "0")} / {String(projects.length).padStart(2, "0")}</p>
               <div key={proj.slug} className="story-fade">
-                <p className="mt-2 font-display text-[clamp(4rem,10vw,8rem)] leading-[0.9] text-accent-text">{String(idx + 1).padStart(2, "0")}</p>
-                <h2 className="font-display text-[clamp(2.2rem,4.6vw,3.8rem)] leading-[1.02]">{proj.title}</h2>
-                <p className="mt-2 font-mono text-[11px] uppercase tracking-[0.2em] text-muted">{proj.role}</p>
-                <p className="mt-5 max-w-[44ch] text-base leading-relaxed md:text-lg">{proj.description}</p>
-                <p className="mt-4 font-mono text-xs leading-relaxed text-muted">{proj.techStack.join("  /  ")}</p>
-                <div className="mt-6 text-sm">
-                  {proj.status === "coming-soon" ? (
-                    <span className="font-mono text-xs uppercase tracking-[0.2em] text-accent-text">● Coming soon</span>
-                  ) : proj.github ? (
-                    <a href={proj.github} target="_blank" rel="noreferrer" className="font-mono text-xs uppercase tracking-[0.2em] text-foreground underline decoration-accent decoration-2 underline-offset-[6px] hover:text-accent-text">View on GitHub →</a>
-                  ) : null}
-                </div>
+                <h2 className="mt-4 font-display text-[clamp(2.4rem,4.6vw,3.8rem)] leading-[1.02]">{proj.title}</h2>
+                <dl className="mt-6">
+                  {[
+                    ["Role", proj.role],
+                    ["About", proj.description],
+                    ["Stack", proj.techStack.join("  ·  ")],
+                  ].filter(([, v]) => v).map(([t, v]) => (
+                    <div key={t} className="grid gap-1 border-t border-line py-3.5 md:grid-cols-[5.5rem_1fr] md:gap-5">
+                      <dt className="pt-[3px] font-mono text-[11px] uppercase tracking-[0.2em] text-muted">{t}</dt>
+                      <dd className={`${t === "Stack" ? "font-mono text-[13px] leading-relaxed text-foreground/80" : "text-[15px] leading-relaxed md:text-base"}`}>{v}</dd>
+                    </div>
+                  ))}
+                  <div className="grid gap-1 border-y border-line py-3.5 md:grid-cols-[5.5rem_1fr] md:gap-5">
+                    <dt className="pt-[3px] font-mono text-[11px] uppercase tracking-[0.2em] text-muted">Link</dt>
+                    <dd>
+                      {proj.status === "coming-soon" ? (
+                        <span className="font-mono text-xs uppercase tracking-[0.2em] text-accent-text">● Coming soon</span>
+                      ) : proj.github ? (
+                        <a href={proj.github} target="_blank" rel="noreferrer" className="font-mono text-xs uppercase tracking-[0.2em] text-foreground underline decoration-accent decoration-2 underline-offset-[6px] hover:text-accent-text">View on GitHub →</a>
+                      ) : (
+                        <span className="text-muted">—</span>
+                      )}
+                    </dd>
+                  </div>
+                </dl>
               </div>
             </div>
           </div>
         </section>
 
-        <section id="contact" className="relative flex min-h-screen items-center pb-16 pt-24">
-          <div className={`${wrap} grid gap-10 md:grid-cols-2 md:gap-20 ${fade}`}>
-            <div className="md:self-end">
+        
+<section id="contact" className="relative flex min-h-screen items-center pb-16 pt-24">
+          <div className={`${wrap} grid gap-10 md:grid-cols-2 md:items-stretch md:gap-20 ${fade}`}>
+            <div className="flex flex-col justify-between gap-12">
+              <div>
               <p className={eyebrow} data-rise>(04) Contact</p>
               <h2 className="mt-4 font-display text-[clamp(3rem,7vw,6.4rem)] leading-[0.92]" data-rise>Let&apos;s build <span className="text-accent-text">something.</span></h2>
-              <ul className="mt-8">
+              </div>
+              <ul>
                 {LINKS.map((l) => (
                   <li key={l.label} data-rise>
-                    <a href={l.href} target={l.href.startsWith("http") ? "_blank" : undefined} rel="noreferrer" className="group grid grid-cols-[5.5rem_1fr] items-baseline border-t border-line py-3 transition-colors hover:border-accent">
+                    <a href={l.href} target={l.href.startsWith("http") ? "_blank" : undefined} rel="noreferrer" className="group grid grid-cols-[6rem_1fr] items-baseline border-t border-line py-4 transition-colors hover:border-accent">
                       <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-muted">{l.label}</span>
                       <span className="text-base group-hover:text-accent-text md:text-lg">{l.text}</span>
                     </a>

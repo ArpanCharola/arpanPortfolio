@@ -50,9 +50,9 @@ export default function Story() {
       const mode = (trigger: string, m: number) =>
         ScrollTrigger.create({ trigger, start: "top 55%", end: "bottom 55%", onToggle: (s) => s.isActive && (story.mode = m) });
 
-      gsap.to(story, { ry: reduced ? 0.5 : 0.5 + Math.PI * 2, rx: 0.12, lid: 1, ease: "none", scrollTrigger: { trigger: "#hero", start: "top top", end: "bottom top", scrub: true } });
-      to("#about", { lid: 1, wp: 1, ry: -0.3 + (reduced ? 0 : Math.PI * 2), rx: 0, px: -0.55, py: 0, glow: 1 }, "top 190%", "top 40%");
-      to("#skills", { ry: 0.28 + (reduced ? 0 : Math.PI * 2), px: 0.8, zoom: 0 }, "top bottom", "top 40%");
+      gsap.to(story, { ry: reduced ? 0.5 : 0.5 + Math.PI * 2, rx: 0.12, lid: 1, ease: "none", scrollTrigger: { trigger: "#hero", start: "top top", end: "bottom 100%", scrub: 1 } });
+      to("#about", { lid: 1, wp: 1, ry: -0.3 + (reduced ? 0 : Math.PI * 2), rx: 0, px: -0.55, py: 0, glow: 1 }, "top 100%", "top 30%");
+      to("#skills", { ry: 0.28 + (reduced ? 0 : Math.PI * 2), px: 1.0, zoom: -1.2 }, "top bottom", "top 40%");
       to("#work", { ry: -0.12 + (reduced ? 0 : Math.PI * 2), px: -1.15, zoom: 0.1 });
       to("#contact", { vis: 0, ry: 0.2 + (reduced ? 0 : Math.PI * 3) }, "top bottom", "top 45%");
       ScrollTrigger.create({
@@ -262,7 +262,7 @@ export default function Story() {
             </div>
           </div>
         </div>
-        <p aria-hidden className="relative mt-12 select-none whitespace-nowrap px-5 text-center font-display text-[clamp(2.5rem,10.4vw,14rem)] font-semibold leading-[0.8] tracking-[-0.05em] text-foreground/[0.06]">ARPAN CHAROLA</p>
+        <p aria-hidden className="relative mt-12 select-none whitespace-nowrap px-5 text-center font-display text-[clamp(2.5rem,10.4vw,14rem)] font-semibold leading-[0.8] tracking-[-0.05em] bg-gradient-to-b from-accent-text/70 via-accent/30 to-accent/5 bg-clip-text text-transparent [filter:drop-shadow(0_12px_40px_rgba(47,107,255,0.55))]">ARPAN CHAROLA</p>
         <div className={`${wrap} relative flex flex-wrap items-center justify-between gap-3 border-t border-line py-5 font-mono text-[11px] uppercase tracking-[0.2em] text-muted`}>
           <span>© {new Date().getFullYear()} Arpan Charola</span>
           <a href="#hero" className="transition-colors hover:text-foreground">Back to top ↑</a>

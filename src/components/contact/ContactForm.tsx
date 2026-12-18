@@ -3,7 +3,7 @@ import { useState, type FormEvent } from "react";
 type Status = "idle" | "sending" | "success" | "error";
 
 const field =
-  "w-full rounded-xl border border-line bg-background/70 px-4 py-3.5 text-[15px] text-foreground placeholder:text-muted/60 transition-colors focus:border-accent focus:outline-none focus:ring-4 focus:ring-accent/15";
+  "w-full border-0 border-b border-white/15 bg-transparent px-0 py-3 text-xl text-foreground placeholder:text-muted/50 transition-colors focus:border-accent focus:outline-none";
 
 export default function ContactForm() {
   const [name, setName] = useState("");
@@ -50,31 +50,26 @@ export default function ContactForm() {
   };
 
   return (
-    <form onSubmit={onSubmit} noValidate className="space-y-5 rounded-2xl border border-line bg-surface p-6 shadow-[0_30px_80px_-30px_rgba(47,107,255,0.35)] md:p-8">
-      <div className="flex items-baseline justify-between">
-        <h3 className="font-display text-xl font-semibold tracking-tight">Send a message</h3>
-        <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-muted">Replies within a day</span>
+    <form onSubmit={onSubmit} noValidate className="relative space-y-8 overflow-hidden rounded-3xl border border-accent/25 bg-gradient-to-br from-[#10204a] via-surface to-surface p-7 shadow-[0_40px_100px_-40px_rgba(47,107,255,0.6)] md:p-10">
+      <div aria-hidden className="pointer-events-none absolute -right-24 -top-24 h-64 w-64 rounded-full bg-accent/20 blur-3xl" />
+      <div className="relative">
+        <h3 className="font-display text-3xl font-semibold tracking-tight md:text-4xl">Tell me about it.</h3>
+        <p className="mt-2 text-sm text-muted">Usually replies within a day.</p>
       </div>
-      <div>
-        <label htmlFor="cf-name" className="mb-2 block font-mono text-[11px] uppercase tracking-[0.18em] text-muted">
-          Name
-        </label>
+      <div className="relative">
+        <label htmlFor="cf-name" className="font-mono text-[11px] uppercase tracking-[0.2em] text-accent-text">01 — Name</label>
         <input id="cf-name" name="name" type="text" autoComplete="name" required className={field}
           placeholder="Your name" value={name} onChange={(e) => setName(e.target.value)} />
       </div>
-      <div>
-        <label htmlFor="cf-email" className="mb-2 block font-mono text-[11px] uppercase tracking-[0.18em] text-muted">
-          Email
-        </label>
+      <div className="relative">
+        <label htmlFor="cf-email" className="font-mono text-[11px] uppercase tracking-[0.2em] text-accent-text">02 — Email</label>
         <input id="cf-email" name="email" type="email" autoComplete="email" required className={field}
           placeholder="you@example.com" value={email} onChange={(e) => setEmail(e.target.value)} />
       </div>
-      <div>
-        <label htmlFor="cf-message" className="mb-2 block font-mono text-[11px] uppercase tracking-[0.18em] text-muted">
-          Message
-        </label>
-        <textarea id="cf-message" name="message" rows={5} required className={`${field} resize-none`}
-          placeholder="Tell me a bit about what you have in mind" value={message}
+      <div className="relative">
+        <label htmlFor="cf-message" className="font-mono text-[11px] uppercase tracking-[0.2em] text-accent-text">03 — Message</label>
+        <textarea id="cf-message" name="message" rows={3} required className={`${field} resize-none`}
+          placeholder="What are you building?" value={message}
           onChange={(e) => setMessage(e.target.value)} />
       </div>
       <div className="absolute -left-[9999px]" aria-hidden="true">
@@ -82,16 +77,19 @@ export default function ContactForm() {
         <input id="cf-company" name="company" type="text" tabIndex={-1} autoComplete="off"
           value={honey} onChange={(e) => setHoney(e.target.value)} />
       </div>
-      <button
-        type="submit"
-        disabled={status === "sending"}
-        className="group flex w-full items-center justify-center gap-2 rounded-xl bg-accent px-7 py-4 text-[15px] font-semibold text-white transition-all duration-200 hover:brightness-110 disabled:opacity-60"
-      >
-        {status === "sending" ? "Sending..." : <>Send message <span aria-hidden className="transition-transform group-hover:translate-x-1">→</span></>}
-      </button>
-      <div aria-live="polite" className="min-h-6 text-sm">
-        {status === "success" && <p className="rounded-xl border border-accent/40 bg-accent/10 px-4 py-3 text-foreground">Thanks, your message is on its way. I will reply soon.</p>}
-        {status === "error" && <p role="alert" className="text-foreground underline decoration-accent decoration-2 underline-offset-4">{error}</p>}
+      <div className="relative flex flex-wrap items-center gap-5">
+        <button
+          type="submit"
+          disabled={status === "sending"}
+          className="group flex items-center gap-4 rounded-full bg-accent py-2 pl-7 pr-2 text-[15px] font-semibold text-white transition-all duration-200 hover:brightness-110 disabled:opacity-60"
+        >
+          {status === "sending" ? "Sending..." : "Send message"}
+          <span aria-hidden className="flex h-10 w-10 items-center justify-center rounded-full bg-white text-lg text-accent transition-transform group-hover:translate-x-0.5">→</span>
+        </button>
+        <div aria-live="polite" className="min-h-6 text-sm">
+          {status === "success" && <p className="text-accent-text">Thanks, your message is on its way.</p>}
+          {status === "error" && <p role="alert" className="text-foreground underline decoration-accent decoration-2 underline-offset-4">{error}</p>}
+        </div>
       </div>
     </form>
   );
